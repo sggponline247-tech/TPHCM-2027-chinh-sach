@@ -1,0 +1,6 @@
+{
+  "name": "Chính sách an sinh TPHCM từ 1-1-2027",
+  "description": "Infographic tương tác giới thiệu các chính sách an sinh, dân sinh mới của TPHCM có hiệu lực từ ngày 1-1-2027 theo Báo SGGP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
