@@ -106,14 +106,25 @@
       );
     }
 
-    .closing-panorama-sky-blend {
+    .closing-sky-rise {
       background: linear-gradient(
         180deg,
         #FAF9F6 0%,
-        rgba(250, 249, 246, 0.94) 10%,
-        rgba(250, 249, 246, 0.68) 22%,
-        rgba(250, 249, 246, 0.28) 33%,
-        rgba(250, 249, 246, 0) 44%
+        #F3F7FB 20%,
+        #E4F1FD 54%,
+        #D1E8FC 82%,
+        #C4E1FC 100%
+      );
+    }
+
+    .closing-panorama-sky-blend {
+      background: linear-gradient(
+        180deg,
+        #C4E1FC 0%,
+        rgba(196, 225, 252, 0.88) 10%,
+        rgba(196, 225, 252, 0.52) 22%,
+        rgba(196, 225, 252, 0.18) 32%,
+        rgba(196, 225, 252, 0) 42%
       );
     }
 
@@ -357,11 +368,11 @@
       box-shadow: 0 0 0 4.5px rgba(168, 85, 247, 0.92), 0 0 28px 6px rgba(168, 85, 247, 0.56), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
     }
 
-    .pillar-orb-pink {
-      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.72), 0 0 22px 4px rgba(236, 72, 153, 0.42), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    .pillar-orb-green {
+      box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.78), 0 0 22px 4px rgba(22, 163, 74, 0.42), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
     }
-    .pillar-step:hover .pillar-orb-pink {
-      box-shadow: 0 0 0 4.5px rgba(236, 72, 153, 0.92), 0 0 28px 6px rgba(236, 72, 153, 0.56), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    .pillar-step:hover .pillar-orb-green {
+      box-shadow: 0 0 0 4.5px rgba(21, 128, 61, 0.94), 0 0 28px 6px rgba(22, 163, 74, 0.56), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
     }
 
     .pillar-orb-red {
@@ -505,17 +516,13 @@
             <path d="M 69 5.5 L 78 10 L 69 14.5 Z" fill="#8B95A5" />
           </svg>
           <div class="pillar-orb-core pillar-orb-cyan absolute left-[20px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
-            <svg class="h-11 w-11 text-[#06B6D4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 6v6"></path><path d="M15 6v6"></path><path d="M2 12h19.6"></path>
-              <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
-              <circle cx="7" cy="18" r="2"></circle><path d="M9 18h5"></path><circle cx="16" cy="18" r="2"></circle>
-            </svg>
+            <span class="font-display font-black text-[2.75rem] leading-none tabular-nums text-[#06B6D4] select-none" aria-hidden="true">1</span>
           </div>
         </div>
         <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pl-6">
           <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
           <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#06B6D4] leading-[1.36] tracking-[0.015em] text-balance">
-            <span class="font-extralight tabular-nums">1.</span> Miễn 100% giá vé xe buýt nội tỉnh suốt năm 2027
+            Miễn 100% giá vé xe buýt nội tỉnh suốt năm 2027
           </h2>
           <p class="mt-3 text-[17px] sm:text-[17.5px] leading-[1.72] text-slate-700 max-w-3xl">
             Nhằm khuyến khích người dân chuyển đổi sang phương tiện giao thông công cộng và giảm áp lực hạ tầng đô thị, Nghị quyết số 141/2026/NQ-HĐND đưa ra chính sách hỗ trợ giá vé quy mô lớn.
@@ -634,7 +641,7 @@
         <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pr-6">
           <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
           <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#2563EB] leading-[1.36] tracking-[0.015em] text-balance sm:ml-auto max-w-3xl">
-            <span class="font-extralight tabular-nums">2.</span> Áp dụng mức chuẩn trợ giúp xã hội và phủ kín lưới an sinh cho người yếu thế
+            Áp dụng mức chuẩn trợ giúp xã hội và phủ kín lưới an sinh cho người yếu thế
           </h2>
         </div>
         <div class="relative w-[152px] h-[144px] shrink-0">
@@ -643,10 +650,7 @@
             <path d="M 83 5.5 L 74 10 L 83 14.5 Z" fill="#8B95A5" />
           </svg>
           <div class="pillar-orb-core pillar-orb-blue absolute left-[28px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
-            <svg class="h-11 w-11 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
+            <span class="font-display font-black text-[2.75rem] leading-none tabular-nums text-[#2563EB] select-none" aria-hidden="true">2</span>
           </div>
         </div>
       </div>
@@ -882,18 +886,6 @@
 
       <!-- PART 2c -->
       <div id="muc-2c" class="scroll-mt-20 relative overflow-hidden rounded-3xl border border-[#2563EB]/70 bg-[#184B86] p-6 sm:p-8 lg:p-10 shadow-sm">
-        <!-- Background Graphic with Opacity Blended into Matching Photo Blue (#184B86) -->
-        <img
-          src="/assets/aistudio/AN_sinh_816a2452.webp"
-          alt=""
-          aria-hidden="true"
-          referrerpolicy="no-referrer"
-          class="absolute inset-0 w-full h-full object-cover object-top opacity-30 pointer-events-none select-none"
-          onerror="this.style.display='none'"
-        />
-        <!-- Seamless Bottom Blend into Exact Photo Blue (#184B86) -->
-        <div class="absolute inset-0 bg-gradient-to-b from-[#184B86]/15 via-transparent to-[#184B86]/88 pointer-events-none" aria-hidden="true"></div>
-
         <div class="relative z-10 space-y-7">
           <div class="space-y-3 max-w-3xl">
             <h3 class="border-l-4 border-[#EF4444] pl-4 font-sans text-[1.06rem] sm:text-[1.22rem] font-bold text-white leading-[1.4] tracking-[0em] [text-shadow:0_2px_12px_rgba(3,28,58,0.52)]">
@@ -989,27 +981,36 @@
     <!-- SECTION 3: KHUYẾN SINH 5 TRIỆU ĐỒNG & TIỀN HÔN NHÂN       -->
     <!-- ========================================================= -->
     <section id="chinh-sach-3" class="scroll-mt-20 reveal-block space-y-8">
-      <!-- Editorial Section 3 Header: Orbital Glowing Medallion LEFT -->
-      <div class="pillar-step flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
-        <div class="relative w-[152px] h-[144px] shrink-0">
-          <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
-            <path d="M 72 10 A 64 64 0 1 0 136 74 L 136 38 A 16 16 0 0 1 152 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
-            <path d="M 69 5.5 L 78 10 L 69 14.5 Z" fill="#8B95A5" />
-          </svg>
-          <div class="pillar-orb-core pillar-orb-purple absolute left-[20px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
-            <svg class="h-11 w-11 text-[#9333EA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+      <!-- Editorial Section 3 Header: Photo LEFT + Orbital Glowing Medallion & Intro RIGHT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <figure class="lg:col-span-4 m-0 bg-white border border-[#9333EA]/40 rounded-2xl overflow-hidden shadow-sm">
+          <img
+            src="/assets/aistudio/khuyen_sinh_c3f2b3bb.webp"
+            alt="Gia đình trẻ tại TPHCM"
+            referrerpolicy="no-referrer"
+            class="w-full h-auto block"
+            onerror="this.style.display='none'"
+          />
+        </figure>
+        <div class="lg:col-span-8 pillar-step flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
+          <div class="relative w-[152px] h-[144px] shrink-0">
+            <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
+              <path d="M 72 10 A 64 64 0 1 0 136 74 L 136 38 A 16 16 0 0 1 152 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
+              <path d="M 69 5.5 L 78 10 L 69 14.5 Z" fill="#8B95A5" />
             </svg>
+            <div class="pillar-orb-core pillar-orb-purple absolute left-[20px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
+              <span class="font-display font-black text-[2.75rem] leading-none tabular-nums text-[#9333EA] select-none" aria-hidden="true">3</span>
+            </div>
           </div>
-        </div>
-        <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pl-6">
-          <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
-          <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#9333EA] leading-[1.36] tracking-[0.015em] text-balance">
-            <span class="font-extralight tabular-nums">3.</span> Khuyến sinh 5 triệu đồng và chăm lo sức khỏe tiền hôn nhân
-          </h2>
-          <p class="mt-3 text-[17px] sm:text-[17.5px] leading-[1.72] text-slate-700 max-w-3xl">
-            Trước thực trạng mức sinh thấp, TPHCM thiết kế <strong class="font-bold text-[#9333EA] tabular-nums" data-count-to="3">3</strong> nhóm chính sách trọng tâm hướng đến người dân cư trú trên địa bàn và đội ngũ cộng tác viên cơ sở.
-          </p>
+          <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pl-6">
+            <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
+            <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#9333EA] leading-[1.36] tracking-[0.015em]">
+              Khuyến sinh<br />5 triệu đồng và chăm lo<br />sức khỏe tiền hôn nhân
+            </h2>
+            <p class="mt-3 text-[17px] sm:text-[17.5px] leading-[1.72] text-slate-700 max-w-3xl">
+              Trước thực trạng mức sinh thấp, TPHCM thiết kế <strong class="font-bold text-[#9333EA] tabular-nums" data-count-to="3">3</strong> nhóm chính sách trọng tâm hướng đến người dân cư trú trên địa bàn và đội ngũ cộng tác viên cơ sở.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -1066,8 +1067,8 @@
       <div class="pillar-step flex flex-col-reverse sm:flex-row items-center sm:items-start text-center sm:text-right">
         <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pr-6">
           <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
-          <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#DB2777] leading-[1.36] tracking-[0.015em] sm:ml-auto max-w-3xl lg:max-w-none">
-            <span class="font-extralight tabular-nums">4.</span> Tri ân người có công: Hỗ trợ <br class="hidden lg:block" />1 triệu đồng/tháng cho lực lượng kháng chiến
+          <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#15803D] leading-[1.36] tracking-[0.015em] sm:ml-auto max-w-3xl lg:max-w-none">
+            Tri ân người có công: Hỗ trợ <br class="hidden lg:block" />1 triệu đồng/tháng cho lực lượng kháng chiến
           </h2>
           <p class="mt-3 text-[17px] sm:text-[17.5px] leading-[1.72] text-slate-700 sm:ml-auto max-w-3xl">
             Cụ thể hóa cơ chế đặc thù tại Điều 28 Luật Phát triển đô thị, TPHCM đã quy định bổ sung nguồn trợ lực ổn định hằng tháng cho nhóm đối tượng chưa hưởng trợ cấp thường xuyên từ Trung ương.
@@ -1078,33 +1079,48 @@
             <path d="M 80 10 A 64 64 0 1 1 16 74 L 16 38 A 16 16 0 0 0 0 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
             <path d="M 83 5.5 L 74 10 L 83 14.5 Z" fill="#8B95A5" />
           </svg>
-          <div class="pillar-orb-core pillar-orb-pink absolute left-[28px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
-            <svg class="h-11 w-11 text-[#DB2777]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
+          <div class="pillar-orb-core pillar-orb-green absolute left-[28px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
+            <span class="font-display font-black text-[2.75rem] leading-none tabular-nums text-[#15803D] select-none" aria-hidden="true">4</span>
           </div>
         </div>
       </div>
 
-      <div class="bg-[#004B82] text-white rounded-3xl p-7 sm:p-10 lg:p-12 border-2 border-[#DB2777]/75 space-y-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <article class="bg-white/[0.08] border border-[#F472B6]/45 rounded-xl p-5 sm:p-6 text-[16.5px] leading-[1.72] text-white/95">
-            - Đối tượng áp dụng: Người hoạt động kháng chiến giải phóng dân tộc, bảo vệ Tổ quốc, làm nghĩa vụ quốc tế; người có công giúp đỡ cách mạng theo Pháp lệnh Ưu đãi người có công với cách mạng.
-          </article>
-          <article class="bg-white/[0.13] border border-[#F472B6]/85 rounded-xl p-5 sm:p-6 text-[16.5px] leading-[1.72] text-white">
-            - Mức hỗ trợ và điều kiện: Hỗ trợ hằng tháng <strong class="font-bold text-[#F9A8D4] tabular-nums"><span data-count-to="1000000" data-format="vnd">1.000.000</span> đồng/người</strong> từ ngân sách nhà nước đối với người có hồ sơ do TPHCM quản lý từ đủ <strong class="font-bold text-[#F9A8D4] tabular-nums" data-count-to="12">12</strong> <strong class="font-bold text-[#F9A8D4]">tháng</strong> trở lên.
-          </article>
-          <article class="bg-white/[0.08] border border-[#F472B6]/45 rounded-xl p-5 sm:p-6 text-[16.5px] leading-[1.72] text-white/95">
-            - Nguyên tắc không trùng hưởng: Chính sách không áp dụng đối với đối tượng đang hưởng trợ cấp hằng tháng theo quy định của Pháp lệnh Ưu đãi người có công với cách mạng.
-          </article>
+      <div class="bg-[#14532D] text-white rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-[#15803D] space-y-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-stretch">
+          <figure class="lg:col-span-5 m-0 bg-white/[0.08] border border-[#4ADE80]/45 rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div class="w-full overflow-hidden flex-1 bg-[#0E3F22]">
+              <img
+                src="/assets/aistudio/giadinh_chinh_sach_192d2cab.webp"
+                alt="Lực lượng tình nguyện của phường Chánh Hiệp hỗ trợ người lớn tuổi thuộc diện gia đình chính sách đi khám sức khỏe. Ảnh: THẢO NGUYỄN"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover object-top block"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <figcaption class="px-4 sm:px-5 py-3.5 border-t border-[#4ADE80]/30 text-[13.5px] sm:text-[14px] italic leading-[1.58] text-emerald-50/95 bg-[#0F4424]/75">
+              Lực lượng tình nguyện của phường Chánh Hiệp hỗ trợ người lớn tuổi thuộc diện gia đình chính sách đi khám sức khỏe. Ảnh: THẢO NGUYỄN
+            </figcaption>
+          </figure>
+
+          <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+            <article class="bg-white/[0.08] border border-[#4ADE80]/45 rounded-xl p-5 sm:p-6 text-[16.5px] leading-[1.72] text-white/95">
+              - Đối tượng áp dụng: Người hoạt động kháng chiến giải phóng dân tộc, bảo vệ Tổ quốc, làm nghĩa vụ quốc tế; người có công giúp đỡ cách mạng theo Pháp lệnh Ưu đãi người có công với cách mạng.
+            </article>
+            <article class="bg-white/[0.13] border border-[#4ADE80]/85 rounded-xl p-5 sm:p-6 text-[16.5px] leading-[1.72] text-white">
+              - Mức hỗ trợ và điều kiện: Hỗ trợ hằng tháng <strong class="font-bold text-[#86EFAC] tabular-nums"><span data-count-to="1000000" data-format="vnd">1.000.000</span> đồng/người</strong> từ ngân sách nhà nước đối với người có hồ sơ do TPHCM quản lý từ đủ <strong class="font-bold text-[#86EFAC] tabular-nums" data-count-to="12">12</strong> <strong class="font-bold text-[#86EFAC]">tháng</strong> trở lên.
+            </article>
+            <article class="bg-white/[0.08] border border-[#4ADE80]/45 rounded-xl p-5 sm:p-6 text-[16.5px] leading-[1.72] text-white/95">
+              - Nguyên tắc không trùng hưởng: Chính sách không áp dụng đối với đối tượng đang hưởng trợ cấp hằng tháng theo quy định của Pháp lệnh Ưu đãi người có công với cách mạng.
+            </article>
+          </div>
         </div>
 
-        <p class="pt-5 border-t border-[#F472B6]/35 text-[15.5px] italic leading-relaxed text-sky-100/90">
+        <p class="pt-5 border-t border-[#4ADE80]/35 text-[15.5px] italic leading-relaxed text-emerald-100/90">
           <a
             href="/assets/aistudio/Ngh__quy_t_119_h__tr__ng__i_c__c_ng_v_i_c_ch_m_ng_45b70fc1.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-sky-100 hover:text-[#F9A8D4] underline decoration-sky-200/60 hover:decoration-[#F9A8D4] underline-offset-4 transition-colors"
+            class="text-emerald-100 hover:text-[#86EFAC] underline decoration-emerald-200/60 hover:decoration-[#86EFAC] underline-offset-4 transition-colors"
           >
             &gt;&gt;&gt; Toàn văn Nghị quyết số 119/2026/NQ-HĐND ngày 9-12-2026 của HĐND TPHCM quy định chính sách hỗ trợ đối với người hoạt động kháng chiến giải phóng dân tộc, bảo vệ Tổ quốc, làm nghĩa vụ quốc tế và người có công giúp đỡ cách mạng trên địa bàn TPHCM, có hiệu lực từ 1-1-2027.
           </a>
@@ -1116,36 +1132,37 @@
     <!-- SECTION 5: MỞ RỘNG BHYT (NHÓM MÁU HIẾM & DÂN TỘC THIỂU SỐ) -->
     <!-- ========================================================= -->
     <section id="chinh-sach-5" class="scroll-mt-20 reveal-block space-y-10">
-      <!-- Editorial Section 5 Header: Orbital Glowing Medallion LEFT -->
-      <div class="pillar-step flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
-        <div class="relative w-[152px] h-[144px] shrink-0">
-          <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
-            <path d="M 72 10 A 64 64 0 1 0 136 74 L 136 38 A 16 16 0 0 1 152 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
-            <path d="M 69 5.5 L 78 10 L 69 14.5 Z" fill="#8B95A5" />
-          </svg>
-          <div class="pillar-orb-core pillar-orb-red absolute left-[20px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
-            <svg class="h-11 w-11 text-[#DC2626]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+      <!-- Editorial Section 5 Header: Orbital Glowing Medallion & Intro LEFT + Photo RIGHT -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+        <div class="lg:col-span-9 pillar-step flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
+          <div class="relative w-[152px] h-[144px] shrink-0">
+            <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
+              <path d="M 72 10 A 64 64 0 1 0 136 74 L 136 38 A 16 16 0 0 1 152 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
+              <path d="M 69 5.5 L 78 10 L 69 14.5 Z" fill="#8B95A5" />
             </svg>
-          </div>
-        </div>
-        <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pl-6">
-          <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-            <div class="max-w-3xl space-y-3">
-              <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#DC2626] leading-[1.36] tracking-[0.015em] text-balance">
-                <span class="font-extralight tabular-nums">5.</span> Mở rộng BHYT tôn vinh người hiến máu hiếm và chăm lo đồng bào dân tộc khó khăn
-              </h2>
-              <p class="text-[17px] sm:text-[17.5px] leading-[1.72] text-slate-700">
-                Cùng có hiệu lực từ ngày 1-1-2027, <strong class="font-bold text-[#DC2626] tabular-nums" data-count-to="2">2</strong> Nghị quyết chuyên biệt về y tế và BHYT cho thấy cách tiếp cận tinh tế, nhân văn của TPHCM đối với cả nhóm tình nguyện viên đặc biệt lẫn nhóm yếu thế đặc thù.
-              </p>
-            </div>
-            <div class="flex items-center justify-center sm:justify-start gap-2 shrink-0" role="group" aria-label="Điều hướng mục 5">
-              <button type="button" data-scroll-target="#muc-5a" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg border border-[#DC2626]/45 bg-white text-[#DC2626] hover:bg-[#DC2626] hover:text-white whitespace-nowrap shrink-0">Rh(D) âm</button>
-              <button type="button" data-scroll-target="#muc-5b" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg border border-[#DC2626]/45 bg-white text-[#DC2626] hover:bg-[#DC2626] hover:text-white whitespace-nowrap shrink-0">100% BHYT</button>
+            <div class="pillar-orb-core pillar-orb-red absolute left-[20px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
+              <span class="font-display font-black text-[2.75rem] leading-none tabular-nums text-[#DC2626] select-none" aria-hidden="true">5</span>
             </div>
           </div>
+          <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pl-6">
+            <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
+            <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#DC2626] leading-[1.36] tracking-[0.015em] text-balance max-w-3xl">
+              Mở rộng BHYT tôn vinh người hiến máu hiếm và chăm lo đồng bào dân tộc khó khăn
+            </h2>
+            <p class="mt-3 text-[17px] sm:text-[17.5px] leading-[1.72] text-slate-700 max-w-3xl">
+              Cùng có hiệu lực từ ngày 1-1-2027, <strong class="font-bold text-[#DC2626] tabular-nums" data-count-to="2">2</strong> Nghị quyết chuyên biệt về y tế và BHYT cho thấy cách tiếp cận tinh tế, nhân văn của TPHCM đối với cả nhóm tình nguyện viên đặc biệt lẫn nhóm yếu thế đặc thù.
+            </p>
+          </div>
         </div>
+        <figure class="lg:col-span-3 max-w-[260px] mx-auto lg:max-w-none w-full m-0 bg-white border border-[#DC2626]/40 rounded-2xl overflow-hidden shadow-sm">
+          <img
+            src="/assets/aistudio/hien_mau_c3e33edf.webp"
+            alt="Biểu tượng hiến máu tình nguyện vì cộng đồng"
+            referrerpolicy="no-referrer"
+            class="w-full h-auto block"
+            onerror="this.style.display='none'"
+          />
+        </figure>
       </div>
 
       <!-- PART 5a: Rh(D) ÂM -->
@@ -1239,38 +1256,45 @@
         </p>
       </div>
     </section>
+  </main>
 
+  <!-- UNIFIED CLOSING BAND: SOFT SKY-BLUE GRADIENT RISING FROM PANORAMA UP TO CLOSING TEXT -->
+  <div class="reveal-block w-full">
     <!-- ========================================================= -->
     <!-- CLOSING SYNTHESIS: INTERACTIVE "VÒNG TRÒN AN SINH KHÉP KÍN" -->
     <!-- ========================================================= -->
-    <section id="vong-tron-an-sinh" class="scroll-mt-20 reveal-block border-t-2 border-civic-900 pt-10">
-      <div class="max-w-4xl mx-auto space-y-5">
-        <p class="text-[17.5px] leading-[1.78] text-slate-700">
-          Cùng kích hoạt vào ngày đầu tiên của năm mới 2027 và được bảo đảm nguồn lực từ ngân sách nhà nước, các chính sách dân sinh của TPHCM tạo nên một vòng tròn an sinh khép kín - đồng hành với người dân từ chuyến xe buýt hằng ngày, ngưỡng cửa hôn nhân và sinh con, đến tuổi già, người yếu thế, lực lượng kháng chiến, đồng bào dân tộc thiểu số và những tấm lòng sẻ chia giọt máu hiếm.
-        </p>
-        <p class="text-[17.5px] leading-[1.78] text-slate-700">
-          Trong năm 2027, việc TPHCM tổ chức triển khai đồng bộ, công bố danh mục tuyến buýt miễn phí, minh bạch quy trình đối soát và chi trả dưới sự giám sát chặt chẽ sẽ là chìa khóa để mỗi đồng ngân sách đến đúng người, kịp thời và trọn vẹn ý nghĩa vì chất lượng sống của người dân Thành phố.
-        </p>
+    <section id="vong-tron-an-sinh" class="scroll-mt-20 w-full closing-sky-rise pt-14 sm:pt-20 pb-8 sm:pb-12">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="max-w-4xl mx-auto space-y-5">
+          <p class="text-[17.5px] leading-[1.78] text-slate-800">
+            Cùng kích hoạt vào ngày đầu tiên của năm mới 2027 và được bảo đảm nguồn lực từ ngân sách nhà nước, các chính sách dân sinh của TPHCM tạo nên một vòng tròn an sinh khép kín - đồng hành với người dân từ chuyến xe buýt hằng ngày, ngưỡng cửa hôn nhân và sinh con, đến tuổi già, người yếu thế, lực lượng kháng chiến, đồng bào dân tộc thiểu số và những tấm lòng sẻ chia giọt máu hiếm.
+          </p>
+          <p class="text-[17.5px] leading-[1.78] text-slate-800">
+            Trong năm 2027, việc TPHCM tổ chức triển khai đồng bộ, công bố danh mục tuyến buýt miễn phí, minh bạch quy trình đối soát và chi trả dưới sự giám sát chặt chẽ sẽ là chìa khóa để mỗi đồng ngân sách đến đúng người, kịp thời và trọn vẹn ý nghĩa vì chất lượng sống của người dân Thành phố.
+          </p>
+        </div>
       </div>
     </section>
-  </main>
 
-  <!-- FULL-BLEED CLOSING PANORAMA WITH SKY-TO-PAPER GRADIENT -->
-  <figure id="anh-cuoi-bai" class="reveal-block w-full mt-8 sm:mt-12 m-0 bg-paper-50">
-    <div class="relative w-full overflow-hidden">
-      <img
-        src="/assets/aistudio/TPHCM_7b484bbb.webp"
-        alt="Toàn cảnh TPHCM bên dòng sông Sài Gòn. Ảnh: HOÀNG HÙNG"
-        referrerpolicy="no-referrer"
-        class="w-full h-auto block"
-        onerror="this.style.display='none'"
-      />
-      <div class="closing-panorama-sky-blend absolute inset-0 pointer-events-none" aria-hidden="true"></div>
-    </div>
-    <figcaption class="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10 py-3.5 text-right text-[13.5px] sm:text-[14px] italic leading-relaxed text-slate-600">
-      Ảnh: HOÀNG HÙNG
-    </figcaption>
-  </figure>
+    <!-- FULL-BLEED CLOSING PANORAMA WITH SKY-TO-BLUE GRADIENT -->
+    <figure id="anh-cuoi-bai" class="w-full m-0 bg-[#C4E1FC]">
+      <div class="relative w-full overflow-hidden">
+        <img
+          src="/assets/aistudio/TPHCM_7b484bbb.webp"
+          alt="Toàn cảnh TPHCM bên dòng sông Sài Gòn. Ảnh: HOÀNG HÙNG"
+          referrerpolicy="no-referrer"
+          class="w-full h-auto block"
+          onerror="this.style.display='none'"
+        />
+        <div class="closing-panorama-sky-blend absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      </div>
+      <figcaption class="w-full bg-paper-50">
+        <div class="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10 py-3.5 text-right text-[13.5px] sm:text-[14px] italic leading-relaxed text-slate-600">
+          Ảnh: HOÀNG HÙNG
+        </div>
+      </figcaption>
+    </figure>
+  </div>
 
   <!-- SEMANTIC FOOTER -->
   <footer class="py-0"></footer>
