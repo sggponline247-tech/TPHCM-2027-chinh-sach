@@ -61,6 +61,11 @@
       --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    html,
+    body {
+      overflow-x: clip;
+    }
+
     body {
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       background-color: #FAF9F6;
@@ -247,10 +252,125 @@
       scrollbar-width: none;
     }
 
+    /* Editorial Full-Bleed 3-Up Photo Marquee */
+    .sec2-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: sec2Marquee 32s linear infinite;
+    }
+
+    .sec2-marquee-viewport:hover .sec2-marquee-track,
+    .sec2-marquee-viewport:focus-within .sec2-marquee-track,
+    .sec2-marquee-track.is-paused {
+      animation-play-state: paused;
+    }
+
+    .sec2-marquee-group {
+      display: flex;
+      flex-shrink: 0;
+      gap: 1rem;
+      padding-right: 1rem;
+    }
+
+    .sec2-marquee-card {
+      width: 80vw;
+      flex: 0 0 80vw;
+    }
+
+    @media (min-width: 640px) {
+      .sec2-marquee-card {
+        width: calc((100vw - 3rem) / 3);
+        flex: 0 0 calc((100vw - 3rem) / 3);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .sec2-marquee-group {
+        gap: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      .sec2-marquee-card {
+        width: calc((100vw - 3.75rem) / 3);
+        flex: 0 0 calc((100vw - 3.75rem) / 3);
+      }
+    }
+
+    @keyframes sec2Marquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sec2-marquee-track {
+        animation: none;
+        width: 100%;
+      }
+      .sec2-marquee-group {
+        width: 100%;
+        padding-right: 0;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
       width: 0;
       height: 0;
+    }
+
+    /* Alternating 5-Step Glowing Orbital Infographic (#tong-quan) */
+    .pillar-step {
+      transition: transform 260ms var(--ease-editorial);
+    }
+
+    .pillar-step:hover {
+      transform: translateY(-2px);
+    }
+
+    .pillar-orb-core {
+      background: linear-gradient(145deg, #FFFFFF 36%, #E9EEF5 100%);
+      transition: transform 300ms var(--ease-editorial), box-shadow 300ms var(--ease-editorial);
+    }
+
+    .pillar-step:hover .pillar-orb-core {
+      transform: scale(1.045);
+    }
+
+    .pillar-orb-cyan {
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.72), 0 0 22px 4px rgba(34, 211, 238, 0.42), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+    .pillar-step:hover .pillar-orb-cyan {
+      box-shadow: 0 0 0 4.5px rgba(34, 211, 238, 0.92), 0 0 28px 6px rgba(34, 211, 238, 0.56), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+
+    .pillar-orb-blue {
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.72), 0 0 22px 4px rgba(59, 130, 246, 0.42), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+    .pillar-step:hover .pillar-orb-blue {
+      box-shadow: 0 0 0 4.5px rgba(59, 130, 246, 0.92), 0 0 28px 6px rgba(59, 130, 246, 0.56), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+
+    .pillar-orb-purple {
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.72), 0 0 22px 4px rgba(168, 85, 247, 0.42), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+    .pillar-step:hover .pillar-orb-purple {
+      box-shadow: 0 0 0 4.5px rgba(168, 85, 247, 0.92), 0 0 28px 6px rgba(168, 85, 247, 0.56), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+
+    .pillar-orb-pink {
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.72), 0 0 22px 4px rgba(236, 72, 153, 0.42), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+    .pillar-step:hover .pillar-orb-pink {
+      box-shadow: 0 0 0 4.5px rgba(236, 72, 153, 0.92), 0 0 28px 6px rgba(236, 72, 153, 0.56), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+
+    .pillar-orb-red {
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.74), 0 0 22px 4px rgba(239, 68, 68, 0.42), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
+    }
+    .pillar-step:hover .pillar-orb-red {
+      box-shadow: 0 0 0 4.5px rgba(239, 68, 68, 0.92), 0 0 28px 6px rgba(239, 68, 68, 0.56), inset 0 -6px 14px rgba(148, 163, 184, 0.22);
     }
 
     /* Interactive Orbital Diagram */
@@ -389,96 +509,34 @@
   <!-- MAIN EDITORIAL INFOGRAPHIC CANVAS -->
   <main class="max-w-[1160px] mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 space-y-16 sm:space-y-24">
 
-    <!-- INTERACTIVE 5-PILLAR INFOGRAPHIC INDEX -->
-    <section id="tong-quan" aria-label="Tổng quan 5 nhóm chính sách" class="reveal-block">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <!-- Pillar 1 -->
-        <button type="button" data-scroll-target="#chinh-sach-1" class="interactive-card text-left bg-white border border-paper-200 rounded-xl p-5 flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
-          <div class="flex items-center justify-between w-full">
-            <span class="font-serif text-xl font-bold text-civic-900 tabular-nums">01</span>
-            <svg class="h-6 w-6 text-gold-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- ========================================================= -->
+    <!-- SECTION 1: MIỄN 100% GIÁ VÉ XE BUÝT NỘI TỈNH SUỐT NĂM 2027 -->
+    <!-- ========================================================= -->
+    <section id="chinh-sach-1" class="scroll-mt-20 reveal-block space-y-8">
+      <!-- Editorial Section 1 Header: Orbital Glowing Medallion LEFT -->
+      <div class="pillar-step flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
+        <div class="relative w-[152px] h-[144px] shrink-0">
+          <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
+            <path d="M 72 10 A 64 64 0 1 0 136 74 L 136 38 A 16 16 0 0 1 152 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
+            <path d="M 69 5.5 L 78 10 L 69 14.5 Z" fill="#8B95A5" />
+          </svg>
+          <div class="pillar-orb-core pillar-orb-cyan absolute left-[20px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
+            <svg class="h-11 w-11 text-[#06B6D4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M8 6v6"></path><path d="M15 6v6"></path><path d="M2 12h19.6"></path>
               <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"></path>
               <circle cx="7" cy="18" r="2"></circle><path d="M9 18h5"></path><circle cx="16" cy="18" r="2"></circle>
             </svg>
           </div>
-          <div>
-            <div class="font-serif text-3xl font-extrabold text-civic-950 tabular-nums" data-count-to="100" data-suffix="%">100%</div>
-            <p class="mt-2 text-xs leading-relaxed text-slate-600">Miễn 100% giá vé xe buýt nội tỉnh suốt năm 2027</p>
-          </div>
-        </button>
-
-        <!-- Pillar 2 -->
-        <button type="button" data-scroll-target="#chinh-sach-2" class="interactive-card text-left bg-white border border-paper-200 rounded-xl p-5 flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
-          <div class="flex items-center justify-between w-full">
-            <span class="font-serif text-xl font-bold text-civic-900 tabular-nums">02</span>
-            <svg class="h-6 w-6 text-civic-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="font-serif text-2xl font-extrabold text-civic-950 tabular-nums" data-count-to="650000" data-format="vnd">650.000</div>
-            <p class="mt-2 text-xs leading-relaxed text-slate-600">Áp dụng mức chuẩn trợ giúp xã hội và phủ kín lưới an sinh cho người yếu thế</p>
-          </div>
-        </button>
-
-        <!-- Pillar 3 -->
-        <button type="button" data-scroll-target="#chinh-sach-3" class="interactive-card text-left bg-white border border-paper-200 rounded-xl p-5 flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
-          <div class="flex items-center justify-between w-full">
-            <span class="font-serif text-xl font-bold text-civic-900 tabular-nums">03</span>
-            <svg class="h-6 w-6 text-gold-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="font-serif text-2xl font-extrabold text-civic-950 tabular-nums">5 triệu đồng</div>
-            <p class="mt-2 text-xs leading-relaxed text-slate-600">Khuyến sinh 5 triệu đồng và chăm lo sức khỏe tiền hôn nhân</p>
-          </div>
-        </button>
-
-        <!-- Pillar 4 -->
-        <button type="button" data-scroll-target="#chinh-sach-4" class="interactive-card text-left bg-white border border-paper-200 rounded-xl p-5 flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
-          <div class="flex items-center justify-between w-full">
-            <span class="font-serif text-xl font-bold text-civic-900 tabular-nums">04</span>
-            <svg class="h-6 w-6 text-crimson-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-          </div>
-          <div>
-            <div class="font-serif text-2xl font-extrabold text-civic-950 tabular-nums">1 triệu đồng</div>
-            <p class="mt-2 text-xs leading-relaxed text-slate-600">Tri ân người có công: Hỗ trợ 1 triệu đồng/tháng cho lực lượng kháng chiến</p>
-          </div>
-        </button>
-
-        <!-- Pillar 5 -->
-        <button type="button" data-scroll-target="#chinh-sach-5" class="interactive-card text-left bg-white border border-paper-200 rounded-xl p-5 flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500">
-          <div class="flex items-center justify-between w-full">
-            <span class="font-serif text-xl font-bold text-civic-900 tabular-nums">05</span>
-            <svg class="h-6 w-6 text-crimson-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="font-serif text-2xl font-extrabold text-civic-950 tabular-nums">100% BHYT</div>
-            <p class="mt-2 text-xs leading-relaxed text-slate-600">Mở rộng BHYT tôn vinh người hiến máu hiếm và chăm lo đồng bào dân tộc khó khăn</p>
-          </div>
-        </button>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- SECTION 1: MIỄN 100% GIÁ VÉ XE BUÝT NỘI TỈNH SUỐT NĂM 2027 -->
-    <!-- ========================================================= -->
-    <section id="chinh-sach-1" class="scroll-mt-20 reveal-block space-y-8">
-      <!-- Editorial Section Header -->
-      <div class="border-t-2 border-[#0169A8] pt-7 max-w-3xl">
-        <h2 class="font-sans text-2xl sm:text-4xl font-extrabold text-[#0169A8] leading-[1.24] tracking-[-0.015em] text-balance">
-          1. Miễn 100% giá vé xe buýt nội tỉnh suốt năm 2027
-        </h2>
-        <p class="mt-4 text-[16px] leading-[1.72] text-slate-700">
-          Nhằm khuyến khích người dân chuyển đổi sang phương tiện giao thông công cộng và giảm áp lực hạ tầng đô thị, Nghị quyết số 141/2026/NQ-HĐND đưa ra chính sách hỗ trợ giá vé quy mô lớn.
-        </p>
+        </div>
+        <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pl-6">
+          <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
+          <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#06B6D4] leading-[1.36] tracking-[0.015em] text-balance">
+            <span class="font-extralight tabular-nums">1.</span> Miễn 100% giá vé xe buýt nội tỉnh suốt năm 2027
+          </h2>
+          <p class="mt-3 text-[15.5px] sm:text-[16px] leading-[1.72] text-slate-700 max-w-3xl">
+            Nhằm khuyến khích người dân chuyển đổi sang phương tiện giao thông công cộng và giảm áp lực hạ tầng đô thị, Nghị quyết số 141/2026/NQ-HĐND đưa ra chính sách hỗ trợ giá vé quy mô lớn.
+          </p>
+        </div>
       </div>
 
       <!-- Visual Fare Subsidy Proportion Bar Infographic -->
@@ -528,33 +586,24 @@
             />
             <div class="absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-[#0169A8] via-[#0169A8]/45 to-transparent pointer-events-none"></div>
           </div>
-          <div class="p-6 sm:p-8 pt-4 sm:pt-5 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="font-serif text-5xl sm:text-6xl font-extrabold text-white tabular-nums leading-none">100%</div>
-              <p class="mt-4 text-[15.5px] leading-[1.72] text-white/95">
-                - Miễn 100% giá vé xe buýt nội tỉnh cả năm 2027: Toàn bộ hành khách sử dụng dịch vụ vận tải hành khách công cộng bằng xe buýt nội tỉnh có toàn bộ lộ trình hoạt động trong địa giới hành chính <strong class="tphcm-accent-dark">TPHCM</strong> được hỗ trợ 100% giá vé từ ngày 1-1-2027 đến hết ngày 31-12-2027.
-              </p>
-            </div>
-            <div class="mt-7 pt-5 border-t border-white/25 flex items-center justify-between text-xs font-medium text-sky-100 tabular-nums">
-              <span>1-1-2027</span>
-              <span class="flex-1 mx-4 h-px bg-gradient-to-r from-white/75 to-white/25" aria-hidden="true"></span>
-              <span>31-12-2027</span>
-            </div>
+          <div class="p-6 sm:p-8 pt-4 sm:pt-5 flex-1 flex flex-col justify-center">
+            <p class="text-[15.5px] leading-[1.74] text-white/95">
+              - Miễn <strong class="font-bold text-gold-300 tabular-nums">100%</strong> giá vé xe buýt nội tỉnh cả năm <strong class="font-bold text-gold-300 tabular-nums">2027</strong>: Toàn bộ hành khách sử dụng dịch vụ vận tải hành khách công cộng bằng xe buýt nội tỉnh có toàn bộ lộ trình hoạt động trong địa giới hành chính <strong class="tphcm-accent-dark">TPHCM</strong> được hỗ trợ <strong class="font-bold text-gold-300 tabular-nums">100%</strong> giá vé từ ngày <strong class="font-bold text-white tabular-nums">1-1-2027</strong> đến hết ngày <strong class="font-bold text-white tabular-nums">31-12-2027</strong>.
+            </p>
           </div>
         </article>
 
         <!-- Block 2: 100% Permanent Priority Groups -->
         <article data-bus-card="tier-100-perm" class="interactive-card lg:col-span-7 bg-white border border-paper-200 rounded-2xl p-6 sm:p-8 space-y-4">
-          <div class="flex items-baseline justify-between gap-4 border-b border-paper-200 pb-4">
+          <div class="border-b border-paper-200 pb-4">
             <p class="font-semibold text-[16px] text-civic-950 leading-snug">
-              - Hỗ trợ 100% giá vé xe buýt và đường sắt đô thị thường xuyên áp dụng cho các nhóm:
+              - Hỗ trợ <strong class="font-extrabold text-[#0891B2] tabular-nums">100%</strong> giá vé xe buýt và đường sắt đô thị thường xuyên áp dụng cho các nhóm:
             </p>
-            <span class="font-serif text-2xl font-bold text-gold-600 tabular-nums shrink-0">100%</span>
           </div>
           <ul class="space-y-3 text-[15px] leading-[1.68] text-slate-700">
             <li class="flex gap-3">
               <span class="font-semibold text-gold-600 shrink-0">+</span>
-              <span>Người có công với cách mạng, người khuyết tật, người cao tuổi, trẻ em dưới 6 tuổi, người thuộc hộ nghèo theo chuẩn nghèo của Thành phố;</span>
+              <span>Người có công với cách mạng, người khuyết tật, người cao tuổi, trẻ em <strong class="font-semibold text-civic-950 tabular-nums">dưới 6 tuổi</strong>, người thuộc hộ nghèo theo chuẩn nghèo của Thành phố;</span>
             </li>
             <li class="flex gap-3">
               <span class="font-semibold text-gold-600 shrink-0">+</span>
@@ -566,7 +615,7 @@
             </li>
             <li class="flex gap-3">
               <span class="font-semibold text-gold-600 shrink-0">+</span>
-              <span>Hành khách đi tuyến đường sắt đô thị trong thời gian 30 ngày kể từ ngày tuyến bắt đầu khai thác vận hành thương mại và hành khách đi tuyến xe buýt nội tỉnh mới trong thời gian 3 tháng kể từ ngày tuyến bắt đầu hoạt động;</span>
+              <span>Hành khách đi tuyến đường sắt đô thị trong thời gian <strong class="font-semibold text-civic-950 tabular-nums">30 ngày</strong> kể từ ngày tuyến bắt đầu khai thác vận hành thương mại và hành khách đi tuyến xe buýt nội tỉnh mới trong thời gian <strong class="font-semibold text-civic-950 tabular-nums">3 tháng</strong> kể từ ngày tuyến bắt đầu hoạt động;</span>
             </li>
             <li class="flex gap-3">
               <span class="font-semibold text-gold-600 shrink-0">+</span>
@@ -577,11 +626,10 @@
 
         <!-- Block 3: 50% Monthly Pass -->
         <article data-bus-card="tier-50" class="interactive-card lg:col-span-7 bg-white border border-paper-200 rounded-2xl p-6 sm:p-8 space-y-4">
-          <div class="flex items-baseline justify-between gap-4 border-b border-paper-200 pb-4">
+          <div class="border-b border-paper-200 pb-4">
             <p class="font-semibold text-[16px] text-civic-950 leading-snug">
-              - Giảm 50% giá vé tháng xe buýt và đường sắt đô thị đối với:
+              - Giảm <strong class="font-extrabold text-[#0891B2] tabular-nums">50%</strong> giá vé tháng xe buýt và đường sắt đô thị đối với:
             </p>
-            <span class="font-serif text-2xl font-bold text-civic-700 tabular-nums shrink-0">50%</span>
           </div>
           <ul class="space-y-3 text-[15px] leading-[1.68] text-slate-700">
             <li class="flex gap-3">
@@ -597,12 +645,9 @@
 
         <!-- Block 4: 2028 Interconnected Tickets & Principle -->
         <article data-bus-card="tier-2028" class="interactive-card lg:col-span-5 bg-civic-50 border border-civic-100 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-4">
-          <div class="space-y-4">
-            <div class="font-serif text-3xl font-bold text-civic-900 tabular-nums">1-1-2028</div>
-            <p class="text-[15px] leading-[1.7] text-slate-800">
-              - Lộ trình vé liên thông từ năm 2028 và nguyên tắc thụ hưởng: Từ ngày 1-1-2028, ngân sách Thành phố hỗ trợ phần chênh lệch doanh thu khi áp dụng giá vé liên thông dùng chung giữa hệ thống xe buýt và đường sắt đô thị.
-            </p>
-          </div>
+          <p class="text-[15px] leading-[1.72] text-slate-800">
+            - Lộ trình vé liên thông từ năm <strong class="font-bold text-[#0891B2] tabular-nums">2028</strong> và nguyên tắc thụ hưởng: Từ ngày <strong class="font-bold text-[#0891B2] tabular-nums">1-1-2028</strong>, ngân sách Thành phố hỗ trợ phần chênh lệch doanh thu khi áp dụng giá vé liên thông dùng chung giữa hệ thống xe buýt và đường sắt đô thị.
+          </p>
           <p class="pt-4 border-t border-civic-900/10 text-[15px] leading-[1.68] font-medium text-civic-950">
             Trường hợp hành khách thuộc nhiều diện hỗ trợ cùng lúc thì chỉ được áp dụng một mức hỗ trợ cao nhất.
           </p>
@@ -618,7 +663,14 @@
 
       <!-- Verbatim Resolution Citation -->
       <p class="pt-4 border-t border-paper-200 text-sm italic leading-relaxed text-slate-600">
-        &gt;&gt;&gt; Toàn văn Nghị quyết số 141/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định chính sách phát triển vận tải hành khách công cộng trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ ngày 1-1-2027.
+        <a
+          href="/assets/aistudio/Ngh__quy_t_141_VTHKCC_83a132dc.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#0169A8] hover:text-[#004B82] underline decoration-[#0169A8]/45 hover:decoration-[#004B82] underline-offset-4 transition-colors"
+        >
+          &gt;&gt;&gt; Toàn văn Nghị quyết số 141/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định chính sách phát triển vận tải hành khách công cộng trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ ngày 1-1-2027.
+        </a>
       </p>
     </section>
 
@@ -626,52 +678,88 @@
     <!-- SECTION 2: MỨC CHUẨN TRỢ GIÚP XÃ HỘI & LƯỚI AN SINH       -->
     <!-- ========================================================= -->
     <section id="chinh-sach-2" class="scroll-mt-20 reveal-block space-y-10">
-      <!-- Editorial Section Header -->
-      <div class="border-t-2 border-[#0169A8] pt-7">
-        <h2 class="font-sans text-2xl sm:text-4xl font-extrabold text-[#0169A8] leading-[1.24] tracking-[-0.015em] text-balance max-w-3xl">
-          2. Áp dụng mức chuẩn trợ giúp xã hội và phủ kín lưới an sinh cho người yếu thế
-        </h2>
+      <!-- Editorial Section 2 Header: Orbital Glowing Medallion RIGHT -->
+      <div class="pillar-step flex flex-col-reverse sm:flex-row items-center sm:items-start text-center sm:text-right">
+        <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pr-6">
+          <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
+          <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#2563EB] leading-[1.36] tracking-[0.015em] text-balance sm:ml-auto max-w-3xl">
+            <span class="font-extralight tabular-nums">2.</span> Áp dụng mức chuẩn trợ giúp xã hội và phủ kín lưới an sinh cho người yếu thế
+          </h2>
+        </div>
+        <div class="relative w-[152px] h-[144px] shrink-0">
+          <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
+            <path d="M 80 10 A 64 64 0 1 1 16 74 L 16 38 A 16 16 0 0 0 0 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
+            <path d="M 83 5.5 L 74 10 L 83 14.5 Z" fill="#8B95A5" />
+          </svg>
+          <div class="pillar-orb-core pillar-orb-blue absolute left-[28px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
+            <svg class="h-11 w-11 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Viewport Compact 3-Up Gliding Photo Strip (Exact Captions) -->
+      <div id="sec2-gallery" class="sec2-marquee-viewport relative w-screen left-1/2 -translate-x-1/2 overflow-hidden py-1" role="region" aria-roledescription="carousel" aria-label="Cụm ảnh chính sách trợ giúp xã hội tại TPHCM">
+        <div id="sec2-marquee-track" class="sec2-marquee-track">
+          <div id="sec2-marquee-primary" class="sec2-marquee-group">
+            <!-- Photo 1 -->
+            <figure class="sec2-marquee-card m-0 bg-white border border-paper-200 rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <div class="w-full aspect-[16/10] bg-paper-100 overflow-hidden shrink-0">
+                <img
+                  src="/assets/aistudio/1_436df949.webp"
+                  alt="Trao những phần quà là nhu yếu phẩm đến người khó khăn tại phiên chợ 0 đồng của phường An Phú Đông. Ảnh: ĐÔNG SƠN"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover object-[center_24%]"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <figcaption class="px-4 py-3 border-t border-paper-200 text-[13px] sm:text-[13.5px] italic leading-[1.52] text-slate-700 bg-white flex-1">
+                Trao những phần quà là nhu yếu phẩm đến người khó khăn tại phiên chợ 0 đồng của phường An Phú Đông. Ảnh: ĐÔNG SƠN
+              </figcaption>
+            </figure>
+
+            <!-- Photo 2 -->
+            <figure class="sec2-marquee-card m-0 bg-white border border-paper-200 rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <div class="w-full aspect-[16/10] bg-paper-100 overflow-hidden shrink-0">
+                <img
+                  src="/assets/aistudio/2_cb24c19b.webp"
+                  alt="Chuyên viên BHXH TPHCM tuyên truyền chính sách BHXH, BHYT đến người dân. Ảnh: ĐÔNG SƠN"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover object-[center_22%]"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <figcaption class="px-4 py-3 border-t border-paper-200 text-[13px] sm:text-[13.5px] italic leading-[1.52] text-slate-700 bg-white flex-1">
+                Chuyên viên BHXH TPHCM tuyên truyền chính sách BHXH, BHYT đến người dân. Ảnh: ĐÔNG SƠN
+              </figcaption>
+            </figure>
+
+            <!-- Photo 3 -->
+            <figure class="sec2-marquee-card m-0 bg-white border border-paper-200 rounded-xl overflow-hidden flex flex-col shadow-sm">
+              <div class="w-full aspect-[16/10] bg-paper-100 overflow-hidden shrink-0">
+                <img
+                  src="/assets/aistudio/3_d0668837.webp"
+                  alt="Người cao tuổi đến làm thủ tục nhận trợ cấp hưu trí xã hội tại Trung tâm Phục vụ hành chính công phường Tân Mỹ. Ảnh: THU HƯỜNG"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover object-[center_20%]"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+              <figcaption class="px-4 py-3 border-t border-paper-200 text-[13px] sm:text-[13.5px] italic leading-[1.52] text-slate-700 bg-white flex-1">
+                Người cao tuổi đến làm thủ tục nhận trợ cấp hưu trí xã hội tại Trung tâm Phục vụ hành chính công phường Tân Mỹ. Ảnh: THU HƯỜNG
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
 
       <!-- PART 2a -->
       <div id="muc-2a" class="scroll-mt-20 space-y-6">
-        <h3 class="font-sans text-xl sm:text-2xl font-extrabold text-[#0169A8] leading-[1.32] tracking-[-0.01em]">
-          a) Mức chuẩn trợ giúp xã hội chung 650.000 đồng/tháng và mở rộng nhóm đối tượng khó khăn đặc thù. Cụ thể:
+        <h3 class="border-l-4 border-[#DC2626] pl-4 font-sans text-[1.02rem] sm:text-[1.18rem] font-light text-black/90 leading-[1.4] tracking-[0em]">
+          Mức chuẩn trợ giúp xã hội chung 650.000 đồng/tháng và mở rộng nhóm đối tượng khó khăn đặc thù. Cụ thể:
         </h3>
-
-        <!-- Interactive Multiplier Visual Scale -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="bg-white border border-paper-200 rounded-xl p-5 space-y-2.5">
-            <div class="flex items-baseline justify-between">
-              <span class="text-xs font-semibold text-slate-500 tabular-nums">× 1,0</span>
-              <span class="font-serif text-2xl font-extrabold text-civic-950 tabular-nums">650.000</span>
-            </div>
-            <div class="h-2 w-full rounded-full bg-paper-100 overflow-hidden">
-              <div class="bar-fill h-full w-[42%] bg-civic-900 rounded-full"></div>
-            </div>
-            <p class="text-xs text-slate-600 tabular-nums">650.000 đồng/tháng</p>
-          </div>
-          <div class="bg-white border border-paper-200 rounded-xl p-5 space-y-2.5">
-            <div class="flex items-baseline justify-between">
-              <span class="text-xs font-semibold text-gold-700 tabular-nums">× 1,5</span>
-              <span class="font-serif text-2xl font-extrabold text-gold-600 tabular-nums">975.000</span>
-            </div>
-            <div class="h-2 w-full rounded-full bg-paper-100 overflow-hidden">
-              <div class="bar-fill h-full w-[64%] bg-gold-500 rounded-full"></div>
-            </div>
-            <p class="text-xs text-slate-600 tabular-nums">975.000 đồng/tháng</p>
-          </div>
-          <div class="bg-civic-950 text-white border border-civic-800 rounded-xl p-5 space-y-2.5">
-            <div class="flex items-baseline justify-between">
-              <span class="text-xs font-semibold text-gold-300 tabular-nums">× 20</span>
-              <span class="font-serif text-2xl font-extrabold text-gold-400 tabular-nums">13.000.000</span>
-            </div>
-            <div class="h-2 w-full rounded-full bg-white/15 overflow-hidden">
-              <div class="bar-fill h-full w-full bg-gold-400 rounded-full"></div>
-            </div>
-            <p class="text-xs text-slate-300 tabular-nums">13.000.000 đồng</p>
-          </div>
-        </div>
 
         <!-- Verbatim 2a Content Cards -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -732,23 +820,29 @@
 
       <!-- PART 2b: TRUNG TÂM DƯỠNG LÃO THỊ NGHÈ (Interactive 10-Row Data Table) -->
       <div id="muc-2b" class="scroll-mt-20 space-y-6 pt-4">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div class="space-y-3 max-w-3xl">
-            <h3 class="font-sans text-xl sm:text-2xl font-extrabold text-[#0169A8] leading-[1.32] tracking-[-0.01em]">
-              b) Chế độ chăm lo đặc biệt tại Trung tâm Dưỡng lão Thị Nghè
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <!-- Photo on the Left -->
+          <figure class="lg:col-span-6 m-0 bg-white border border-paper-200 rounded-2xl overflow-hidden shadow-sm">
+            <img
+              src="/assets/aistudio/4_7f0c54d2.webp"
+              alt="Nghệ sĩ kịch nói Huỳnh Thanh Trà - Đoàn kịch nói Kim Cương, nhiều năm qua được chăm sóc tại Viện dưỡng lão Thị Nghè. Ảnh: THANH HIỆP"
+              referrerpolicy="no-referrer"
+              class="w-full h-auto block"
+              onerror="this.style.display='none'"
+            />
+            <figcaption class="px-4 sm:px-5 py-3.5 border-t border-paper-200 text-[13.5px] sm:text-[14px] italic leading-[1.58] text-slate-700 bg-white">
+              Nghệ sĩ kịch nói Huỳnh Thanh Trà - Đoàn kịch nói Kim Cương, nhiều năm qua được chăm sóc tại Viện dưỡng lão Thị Nghè. Ảnh: THANH HIỆP
+            </figcaption>
+          </figure>
+
+          <!-- Heading & Verbatim Text on the Right -->
+          <div class="lg:col-span-6 space-y-3">
+            <h3 class="border-l-4 border-[#DC2626] pl-4 font-sans text-[1.02rem] sm:text-[1.18rem] font-light text-black/90 leading-[1.4] tracking-[0em]">
+              Chế độ chăm lo đặc biệt tại Trung tâm Dưỡng lão Thị Nghè
             </h3>
             <p class="text-[15.5px] leading-[1.72] text-slate-700">
               Đối với người cao tuổi diện chính sách có công không có người thân phụng dưỡng hoặc không được nương tựa phụng dưỡng đang chăm sóc tại Trung tâm Dưỡng lão Thị Nghè (bao gồm các đồng chí lão thành cách mạng, Bà mẹ Việt Nam anh hùng và cha mẹ liệt sĩ neo đơn), Thành phố quy định chi tiết 10 khoản chế độ chăm lo toàn diện:
             </p>
-          </div>
-
-          <!-- Interactive Unit Filter Controls (strictly using exact unit strings from the table) -->
-          <div class="flex flex-wrap items-center gap-1.5 shrink-0" role="group" aria-label="Lọc theo đơn vị mức chi">
-            <button type="button" data-table-filter="all" class="filter-btn is-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-slate-700 whitespace-nowrap shrink-0 tabular-nums">10</button>
-            <button type="button" data-table-filter="thang" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-slate-700 whitespace-nowrap shrink-0">/tháng</button>
-            <button type="button" data-table-filter="nam" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-slate-700 whitespace-nowrap shrink-0">/năm</button>
-            <button type="button" data-table-filter="ngay" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-slate-700 whitespace-nowrap shrink-0">/ngày</button>
-            <button type="button" data-table-filter="khac" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-slate-700 whitespace-nowrap shrink-0">/người</button>
           </div>
         </div>
 
@@ -836,97 +930,105 @@
       </div>
 
       <!-- PART 2c -->
-      <div id="muc-2c" class="scroll-mt-20 space-y-6 pt-4">
-        <div class="space-y-3 max-w-3xl">
-          <h3 class="font-sans text-xl sm:text-2xl font-extrabold text-[#0169A8] leading-[1.32] tracking-[-0.01em]">
-            c) Hỗ trợ công tác tập trung người lang thang, xin ăn và đối tượng cần bảo vệ khẩn cấp
-          </h3>
-          <p class="text-[15.5px] leading-[1.72] text-slate-700">
-            Để bảo đảm tính nhân văn và nguồn lực cho tuyến cơ sở, Thành phố có quy định cụ thể các khoản chi cho UBND cấp xã và cơ sở y tế:
-          </p>
-        </div>
+      <div id="muc-2c" class="scroll-mt-20 relative overflow-hidden rounded-3xl border border-[#2563A6]/45 bg-[#184B86] p-6 sm:p-8 lg:p-10 shadow-sm">
+        <!-- Background Graphic with Opacity Blended into Matching Photo Blue (#184B86) -->
+        <img
+          src="/assets/aistudio/AN_sinh_816a2452.webp"
+          alt=""
+          aria-hidden="true"
+          referrerpolicy="no-referrer"
+          class="absolute inset-0 w-full h-full object-cover object-top opacity-30 pointer-events-none select-none"
+          onerror="this.style.display='none'"
+        />
+        <!-- Seamless Bottom Blend into Exact Photo Blue (#184B86) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#184B86]/15 via-transparent to-[#184B86]/88 pointer-events-none" aria-hidden="true"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          <article class="bg-white border border-paper-200 rounded-2xl p-6 sm:p-7 space-y-4">
-            <p class="font-semibold text-[16px] text-civic-950 pb-3 border-b border-paper-200">
-              - Công tác tập trung do UBND cấp xã thực hiện:
+        <div class="relative z-10 space-y-7">
+          <div class="space-y-3 max-w-3xl">
+            <h3 class="border-l-4 border-[#EF4444] pl-4 font-sans text-[1.02rem] sm:text-[1.18rem] font-light text-white leading-[1.4] tracking-[0em] [text-shadow:0_2px_12px_rgba(3,28,58,0.52)]">
+              Hỗ trợ công tác tập trung người lang thang, xin ăn và đối tượng cần bảo vệ khẩn cấp
+            </h3>
+            <p class="text-[15.5px] leading-[1.72] text-white/95 [text-shadow:0_1px_8px_rgba(3,28,58,0.48)]">
+              Để bảo đảm tính nhân văn và nguồn lực cho tuyến cơ sở, Thành phố có quy định cụ thể các khoản chi cho UBND cấp xã và cơ sở y tế:
             </p>
-            <ul class="space-y-3 text-[15px] leading-[1.68] text-slate-700">
-              <li class="flex gap-3">
-                <span class="font-semibold text-gold-600 shrink-0">+</span>
-                <span>Bồi dưỡng người thực hiện công tác kiểm tra, tập trung <strong class="text-civic-950 tabular-nums">150.000 đồng/người/đối tượng</strong> (tối đa 3 người/đối tượng);</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-semibold text-gold-600 shrink-0">+</span>
-                <span>Lập hồ sơ <strong class="text-civic-950 tabular-nums">10.000 đồng/đối tượng/hồ sơ</strong>;</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-semibold text-gold-600 shrink-0">+</span>
-                <span>Thông tin liên lạc <strong class="text-civic-950 tabular-nums">10.000 đồng/đối tượng</strong>;</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-semibold text-gold-600 shrink-0">+</span>
-                <span>Vệ sinh địa điểm lưu trú <strong class="text-civic-950 tabular-nums">20.000 đồng/đối tượng</strong>;</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-semibold text-gold-600 shrink-0">+</span>
-                <span>Hỗ trợ tiền ăn cho đối tượng trong thời gian chờ bàn giao hoặc đưa về nơi cư trú <strong class="text-civic-950 tabular-nums">50.000 đồng/suất ăn/đối tượng</strong>.</span>
-              </li>
-            </ul>
-          </article>
+          </div>
 
-          <article class="bg-white border border-paper-200 rounded-2xl p-6 sm:p-7 space-y-4">
-            <p class="font-semibold text-[16px] text-civic-950 pb-3 border-b border-paper-200">
-              - Hỗ trợ điều trị y tế và xử lý tình huống phát sinh:
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <article class="bg-[#0B2C56]/34 backdrop-blur-[3px] border border-white/25 rounded-2xl p-6 sm:p-7 space-y-4 [text-shadow:0_1px_6px_rgba(5,22,48,0.55)]">
+              <p class="font-semibold text-[16px] text-white pb-3 border-b border-white/20">
+                - Công tác tập trung do UBND cấp xã thực hiện:
+              </p>
+              <ul class="space-y-3 text-[15px] leading-[1.68] text-white/95">
+                <li class="flex gap-3">
+                  <span class="font-semibold text-gold-300 shrink-0">+</span>
+                  <span>Bồi dưỡng người thực hiện công tác kiểm tra, tập trung <strong class="text-gold-300 tabular-nums">150.000 đồng/người/đối tượng</strong> (tối đa 3 người/đối tượng);</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-semibold text-gold-300 shrink-0">+</span>
+                  <span>Lập hồ sơ <strong class="text-gold-300 tabular-nums">10.000 đồng/đối tượng/hồ sơ</strong>;</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-semibold text-gold-300 shrink-0">+</span>
+                  <span>Thông tin liên lạc <strong class="text-gold-300 tabular-nums">10.000 đồng/đối tượng</strong>;</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-semibold text-gold-300 shrink-0">+</span>
+                  <span>Vệ sinh địa điểm lưu trú <strong class="text-gold-300 tabular-nums">20.000 đồng/đối tượng</strong>;</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-semibold text-gold-300 shrink-0">+</span>
+                  <span>Hỗ trợ tiền ăn cho đối tượng trong thời gian chờ bàn giao hoặc đưa về nơi cư trú <strong class="text-gold-300 tabular-nums">50.000 đồng/suất ăn/đối tượng</strong>.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="bg-[#0B2C56]/34 backdrop-blur-[3px] border border-white/25 rounded-2xl p-6 sm:p-7 space-y-4 [text-shadow:0_1px_6px_rgba(5,22,48,0.55)]">
+              <p class="font-semibold text-[16px] text-white pb-3 border-b border-white/20">
+                - Hỗ trợ điều trị y tế và xử lý tình huống phát sinh:
+              </p>
+              <ul class="space-y-3 text-[15px] leading-[1.68] text-white/95">
+                <li class="flex gap-3">
+                  <span class="font-semibold text-sky-300 shrink-0">+</span>
+                  <span>Đối tượng có thẻ BHYT hưởng theo Luật BHYT;</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-semibold text-sky-300 shrink-0">+</span>
+                  <span>Không có thẻ BHYT được thanh toán chi phí điều trị theo hóa đơn, chứng từ hợp pháp;</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-semibold text-sky-300 shrink-0">+</span>
+                  <span>Tiền ăn trong những ngày điều trị tại cơ sở y tế <strong class="text-gold-300 tabular-nums">150.000 đồng/ngày/đối tượng</strong>;</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-semibold text-sky-300 shrink-0">+</span>
+                  <span>Hỗ trợ chi phí mai táng nếu tử vong không tìm được thân nhân trong vòng 24 giờ theo chứng từ hợp pháp nhưng không quá <strong class="text-gold-300 tabular-nums">32.500.000 đồng/đối tượng</strong>;</span>
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-semibold text-sky-300 shrink-0">+</span>
+                  <span>Chi phí trưng cầu giám định pháp y (nếu có) thanh toán theo hóa đơn thực tế.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Visual Convergence of 5 Unified Resolutions + Exact Citations -->
+          <div class="pt-5 border-t border-white/25 space-y-4">
+            <p class="text-sm italic leading-relaxed text-sky-50/95 [text-shadow:0_1px_6px_rgba(3,28,58,0.5)]">
+              <a
+                href="/assets/aistudio/Ngh__quy_t_120_tr__gi_p_x__h_i_979bf28a.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sky-100 hover:text-gold-300 underline decoration-sky-200/60 hover:decoration-gold-300 underline-offset-4 transition-colors"
+              >
+                &gt;&gt;&gt; Các nội dung trên được quy định tại Nghị quyết số 120/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-dark not-italic">TPHCM</strong> quy định mức chuẩn trợ giúp xã hội, mức trợ cấp hưu trí xã hội, chính sách trợ giúp đối tượng có hoàn cảnh khó khăn và hỗ trợ công tác tập trung người lang thang, xin ăn trên địa bàn <strong class="tphcm-accent-dark not-italic">TPHCM</strong>, có hiệu lực từ ngày 1-1-2027.
+              </a>
             </p>
-            <ul class="space-y-3 text-[15px] leading-[1.68] text-slate-700">
-              <li class="flex gap-3">
-                <span class="font-semibold text-civic-700 shrink-0">+</span>
-                <span>Đối tượng có thẻ BHYT hưởng theo Luật BHYT;</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-semibold text-civic-700 shrink-0">+</span>
-                <span>Không có thẻ BHYT được thanh toán chi phí điều trị theo hóa đơn, chứng từ hợp pháp;</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-semibold text-civic-700 shrink-0">+</span>
-                <span>Tiền ăn trong những ngày điều trị tại cơ sở y tế <strong class="text-civic-950 tabular-nums">150.000 đồng/ngày/đối tượng</strong>;</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-semibold text-civic-700 shrink-0">+</span>
-                <span>Hỗ trợ chi phí mai táng nếu tử vong không tìm được thân nhân trong vòng 24 giờ theo chứng từ hợp pháp nhưng không quá <strong class="text-civic-950 tabular-nums">32.500.000 đồng/đối tượng</strong>;</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="font-semibold text-civic-700 shrink-0">+</span>
-                <span>Chi phí trưng cầu giám định pháp y (nếu có) thanh toán theo hóa đơn thực tế.</span>
-              </li>
-            </ul>
-          </article>
-        </div>
 
-        <!-- Visual Convergence of 5 Unified Resolutions + Exact Citations -->
-        <div class="pt-5 border-t border-paper-200 space-y-4">
-          <p class="text-sm italic leading-relaxed text-slate-600">
-            &gt;&gt;&gt; Các nội dung trên được quy định tại Nghị quyết số 120/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định mức chuẩn trợ giúp xã hội, mức trợ cấp hưu trí xã hội, chính sách trợ giúp đối tượng có hoàn cảnh khó khăn và hỗ trợ công tác tập trung người lang thang, xin ăn trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ ngày 1-1-2027.
-          </p>
-
-          <div class="bg-civic-50 border border-civic-100 rounded-xl p-5 sm:p-6 space-y-4">
-            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-civic-900 tabular-nums">
-              <span>13/2019/NQ-HĐND</span>
-              <span aria-hidden="true" class="text-slate-400">·</span>
-              <span>35/2023/NQ-HĐND</span>
-              <span aria-hidden="true" class="text-slate-400">·</span>
-              <span>35/2025/NQ-HĐND</span>
-              <span aria-hidden="true" class="text-slate-400">·</span>
-              <span>36/2025/NQ-HĐND</span>
-              <span aria-hidden="true" class="text-slate-400">·</span>
-              <span>04/2025/NQ-HĐND</span>
-              <span aria-hidden="true" class="text-gold-600 px-1">→</span>
-              <span class="text-gold-700 font-bold">120/2026/NQ-HĐND</span>
+            <div class="bg-[#0B2C56]/34 backdrop-blur-[3px] border border-white/25 rounded-xl p-5 sm:p-6 [text-shadow:0_1px_6px_rgba(5,22,48,0.55)]">
+              <p class="text-[14.5px] leading-[1.7] text-white/95">
+                Nghị quyết 120/2026/NQ-HĐND thay thế và hợp nhất 5 Nghị quyết, gồm: 13/2019/NQ-HĐND, 35/2023/NQ-HĐND, 35/2025/NQ-HĐND, 36/2025/NQ-HĐND của HĐND <strong class="tphcm-accent-dark">TPHCM</strong> và Nghị quyết số 04/2025/NQ-HĐND của HĐND tỉnh Bà Rịa - Vũng Tàu, nhằm thiết lập mặt bằng chính sách thống nhất trên toàn địa bàn <strong class="tphcm-accent-dark">TPHCM</strong>.
+              </p>
             </div>
-            <p class="text-[14.5px] leading-[1.7] text-slate-700">
-              Nghị quyết 120/2026/NQ-HĐND thay thế và hợp nhất 5 Nghị quyết, gồm: 13/2019/NQ-HĐND, 35/2023/NQ-HĐND, 35/2025/NQ-HĐND, 36/2025/NQ-HĐND của HĐND <strong class="tphcm-accent-light">TPHCM</strong> và Nghị quyết số 04/2025/NQ-HĐND của HĐND tỉnh Bà Rịa - Vũng Tàu, nhằm thiết lập mặt bằng chính sách thống nhất trên toàn địa bàn <strong class="tphcm-accent-light">TPHCM</strong>.
-            </p>
           </div>
         </div>
       </div>
@@ -936,101 +1038,72 @@
     <!-- SECTION 3: KHUYẾN SINH 5 TRIỆU ĐỒNG & TIỀN HÔN NHÂN       -->
     <!-- ========================================================= -->
     <section id="chinh-sach-3" class="scroll-mt-20 reveal-block space-y-8">
-      <div class="border-t-2 border-[#0169A8] pt-7 max-w-3xl space-y-4">
-        <h2 class="font-sans text-2xl sm:text-4xl font-extrabold text-[#0169A8] leading-[1.24] tracking-[-0.015em] text-balance">
-          3. Khuyến sinh 5 triệu đồng và chăm lo sức khỏe tiền hôn nhân
-        </h2>
-        <p class="text-[16px] leading-[1.72] text-slate-700">
-          Trước thực trạng mức sinh thấp, <strong class="tphcm-accent-light">TPHCM</strong> thiết kế 3 nhóm chính sách trọng tâm hướng đến người dân cư trú trên địa bàn và đội ngũ cộng tác viên cơ sở.
-        </p>
+      <!-- Editorial Section 3 Header: Orbital Glowing Medallion LEFT -->
+      <div class="pillar-step flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
+        <div class="relative w-[152px] h-[144px] shrink-0">
+          <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
+            <path d="M 72 10 A 64 64 0 1 0 136 74 L 136 38 A 16 16 0 0 1 152 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
+            <path d="M 69 5.5 L 78 10 L 69 14.5 Z" fill="#8B95A5" />
+          </svg>
+          <div class="pillar-orb-core pillar-orb-purple absolute left-[20px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
+            <svg class="h-11 w-11 text-[#9333EA]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+          </div>
+        </div>
+        <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pl-6">
+          <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
+          <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#9333EA] leading-[1.36] tracking-[0.015em] text-balance">
+            <span class="font-extralight tabular-nums">3.</span> Khuyến sinh 5 triệu đồng và chăm lo sức khỏe tiền hôn nhân
+          </h2>
+          <p class="mt-3 text-[15.5px] sm:text-[16px] leading-[1.72] text-slate-700 max-w-3xl">
+            Trước thực trạng mức sinh thấp, <strong class="tphcm-accent-light">TPHCM</strong> thiết kế 3 nhóm chính sách trọng tâm hướng đến người dân cư trú trên địa bàn và đội ngũ cộng tác viên cơ sở.
+          </p>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         <!-- Card 1: 5.000.000 -->
-        <article class="interactive-card bg-white border border-paper-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-serif text-3xl sm:text-4xl font-extrabold text-gold-600 tabular-nums">5.000.000</span>
-              <svg class="h-7 w-7 text-gold-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
-              </svg>
-            </div>
-            <div class="h-1.5 w-full rounded-full bg-paper-100 overflow-hidden">
-              <div class="bar-fill h-full w-full bg-gold-500 rounded-full"></div>
-            </div>
-            <p class="text-[15px] leading-[1.72] text-slate-700">
-              - Hỗ trợ một lần khi sinh đủ 2 con: Phụ nữ là công dân Việt Nam cư trú trên địa bàn <strong class="tphcm-accent-light">TPHCM</strong> sinh đủ 2 con trước 35 tuổi được hỗ trợ một lần bằng tiền mức <strong class="text-civic-950 tabular-nums">5.000.000 đồng/người</strong>. Trình tự, thủ tục nhận hỗ trợ thực hiện theo Điều 3 Nghị định 168/2026/NĐ-CP.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-paper-200 text-xs font-semibold text-slate-500 tabular-nums">
-            &lt; 35 · 2 con · 5.000.000 đồng/người
-          </div>
+        <article class="interactive-card bg-white border border-paper-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <p class="text-[15px] leading-[1.74] text-slate-700">
+            - Hỗ trợ một lần khi sinh đủ <strong class="font-bold text-civic-950 tabular-nums">2 con</strong>: Phụ nữ là công dân Việt Nam cư trú trên địa bàn <strong class="tphcm-accent-light">TPHCM</strong> sinh đủ <strong class="font-bold text-civic-950 tabular-nums">2 con</strong> trước <strong class="font-bold text-civic-950 tabular-nums">35 tuổi</strong> được hỗ trợ một lần bằng tiền mức <strong class="font-bold text-[#9333EA] tabular-nums">5.000.000 đồng/người</strong>. Trình tự, thủ tục nhận hỗ trợ thực hiện theo Điều 3 Nghị định 168/2026/NĐ-CP.
+          </p>
         </article>
 
         <!-- Card 2: 2.000.000 -->
-        <article class="interactive-card bg-white border border-paper-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="font-serif text-3xl sm:text-4xl font-extrabold text-civic-900 tabular-nums">2.000.000</span>
-              <svg class="h-7 w-7 text-civic-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M11 2v2"></path><path d="M5 2v2"></path><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path>
-                <path d="M8 15a6 6 0 0 0 12 0v-3"></path><circle cx="20" cy="10" r="2"></circle>
-              </svg>
-            </div>
-            <div class="h-1.5 w-full rounded-full bg-paper-100 overflow-hidden">
-              <div class="bar-fill h-full w-[65%] bg-civic-800 rounded-full"></div>
-            </div>
-            <p class="text-[15px] leading-[1.72] text-slate-700">
-              - Hỗ trợ tư vấn và khám sức khỏe trước khi kết hôn: Nam hoặc nữ thường trú tại <strong class="tphcm-accent-light">TPHCM</strong> thuộc hộ nghèo, hộ cận nghèo; đối tượng bảo trợ xã hội đang hưởng trợ cấp xã hội hằng tháng hoặc người thường trú tại xã Thạnh An và đặc khu Côn Đảo được thanh toán chi phí tư vấn và khám sức khỏe tiền hôn nhân tại cơ sở y tế theo hóa đơn, chứng từ thực tế, tối đa không vượt quá <strong class="text-civic-950 tabular-nums">2.000.000 đồng/cặp nam nữ</strong>.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-paper-200 text-xs font-semibold text-slate-500 tabular-nums">
-            2.000.000 đồng/cặp nam nữ
-          </div>
+        <article class="interactive-card bg-white border border-paper-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <p class="text-[15px] leading-[1.74] text-slate-700">
+            - Hỗ trợ tư vấn và khám sức khỏe trước khi kết hôn: Nam hoặc nữ thường trú tại <strong class="tphcm-accent-light">TPHCM</strong> thuộc hộ nghèo, hộ cận nghèo; đối tượng bảo trợ xã hội đang hưởng trợ cấp xã hội hằng tháng hoặc người thường trú tại xã Thạnh An và đặc khu Côn Đảo được thanh toán chi phí tư vấn và khám sức khỏe tiền hôn nhân tại cơ sở y tế theo hóa đơn, chứng từ thực tế, tối đa không vượt quá <strong class="font-bold text-[#9333EA] tabular-nums">2.000.000 đồng/cặp nam nữ</strong>.
+          </p>
         </article>
 
         <!-- Card 3: 0,5 & 0,4 -->
-        <article class="interactive-card bg-white border border-paper-200 rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
-          <div class="space-y-4">
-            <div class="flex items-baseline justify-between">
-              <span class="font-serif text-3xl sm:text-4xl font-extrabold text-civic-950 tabular-nums">0,5 · 0,4</span>
-              <svg class="h-7 w-7 text-civic-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <!-- Dual comparison bars -->
-            <div class="space-y-2">
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-gold-700 w-7 tabular-nums">0,5</span>
-                <div class="h-2 flex-1 rounded-full bg-paper-100 overflow-hidden"><div class="bar-fill h-full w-full bg-gold-500 rounded-full"></div></div>
-              </div>
-              <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-civic-700 w-7 tabular-nums">0,4</span>
-                <div class="h-2 flex-1 rounded-full bg-paper-100 overflow-hidden"><div class="bar-fill h-full w-[80%] bg-civic-700 rounded-full"></div></div>
-              </div>
-            </div>
-            <p class="text-[15px] leading-[1.7] text-slate-700">
-              - Thù lao hằng tháng cho cộng tác viên dân số: Cộng tác viên dân số ở thôn, ấp, khu phố, khu dân cư đáp ứng đủ tiêu chuẩn theo quy định của Bộ trưởng Bộ Y tế được hưởng thù lao hằng tháng gắn với hệ số mức lương cơ sở:
-            </p>
-            <ul class="space-y-2.5 text-[14.5px] leading-[1.66] text-slate-700">
-              <li class="flex gap-2.5">
-                <span class="font-semibold text-gold-600 shrink-0">+</span>
-                <span><strong class="text-civic-950 tabular-nums">0,5 lần mức lương cơ sở/người/tháng</strong>, được áp dụng cho địa bàn khu phố từ 700 hộ gia đình trở lên; thôn, ấp từ 500 hộ gia đình trở lên; xã Thạnh An và đặc khu Côn Đảo.</span>
-              </li>
-              <li class="flex gap-2.5">
-                <span class="font-semibold text-civic-700 shrink-0">+</span>
-                <span><strong class="text-civic-950 tabular-nums">0,4 lần mức lương cơ sở/người/tháng</strong>, được áp dụng cho các địa bàn còn lại.</span>
-              </li>
-            </ul>
-          </div>
+        <article class="interactive-card bg-white border border-paper-200 rounded-2xl p-6 sm:p-7 space-y-4">
+          <p class="text-[15px] leading-[1.72] text-slate-700">
+            - Thù lao hằng tháng cho cộng tác viên dân số: Cộng tác viên dân số ở thôn, ấp, khu phố, khu dân cư đáp ứng đủ tiêu chuẩn theo quy định của Bộ trưởng Bộ Y tế được hưởng thù lao hằng tháng gắn với hệ số mức lương cơ sở:
+          </p>
+          <ul class="space-y-2.5 text-[14.5px] leading-[1.68] text-slate-700">
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-[#9333EA] shrink-0">+</span>
+              <span><strong class="font-bold text-[#9333EA] tabular-nums">0,5 lần mức lương cơ sở/người/tháng</strong>, được áp dụng cho địa bàn khu phố từ <strong class="font-semibold text-civic-950 tabular-nums">700 hộ gia đình</strong> trở lên; thôn, ấp từ <strong class="font-semibold text-civic-950 tabular-nums">500 hộ gia đình</strong> trở lên; xã Thạnh An và đặc khu Côn Đảo.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-[#9333EA] shrink-0">+</span>
+              <span><strong class="font-bold text-[#9333EA] tabular-nums">0,4 lần mức lương cơ sở/người/tháng</strong>, được áp dụng cho các địa bàn còn lại.</span>
+            </li>
+          </ul>
         </article>
       </div>
 
       <p class="pt-4 border-t border-paper-200 text-sm italic leading-relaxed text-slate-600">
-        &gt;&gt;&gt; Toàn văn Nghị quyết số 161/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định chính sách hỗ trợ thực hiện công tác dân số trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ 1-1-2027.
+        <a
+          href="/assets/aistudio/Ngh__quy_t_161_v__ch_nh_s_ch_d_n_s__4cb72fd3.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#0169A8] hover:text-[#004B82] underline decoration-[#0169A8]/45 hover:decoration-[#004B82] underline-offset-4 transition-colors"
+        >
+          &gt;&gt;&gt; Toàn văn Nghị quyết số 161/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định chính sách hỗ trợ thực hiện công tác dân số trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ 1-1-2027.
+        </a>
       </p>
     </section>
 
@@ -1038,18 +1111,27 @@
     <!-- SECTION 4: TRI ÂN NGƯỜI CÓ CÔNG                           -->
     <!-- ========================================================= -->
     <section id="chinh-sach-4" class="scroll-mt-20 reveal-block space-y-8">
-      <div class="border-t-2 border-[#0169A8] pt-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-        <div class="lg:col-span-8 space-y-4">
-          <h2 class="font-sans text-2xl sm:text-4xl font-extrabold text-[#0169A8] leading-[1.24] tracking-[-0.015em] text-balance">
-            4. Tri ân người có công: Hỗ trợ 1 triệu đồng/tháng cho lực lượng kháng chiến
+      <!-- Editorial Section 4 Header: Orbital Glowing Medallion RIGHT -->
+      <div class="pillar-step flex flex-col-reverse sm:flex-row items-center sm:items-start text-center sm:text-right">
+        <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pr-6">
+          <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
+          <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#DB2777] leading-[1.36] tracking-[0.015em] sm:ml-auto max-w-3xl lg:max-w-none">
+            <span class="font-extralight tabular-nums">4.</span> Tri ân người có công: Hỗ trợ <br class="hidden lg:block" />1 triệu đồng/tháng cho lực lượng kháng chiến
           </h2>
-          <p class="text-[16px] leading-[1.72] text-slate-700">
+          <p class="mt-3 text-[15.5px] sm:text-[16px] leading-[1.72] text-slate-700 sm:ml-auto max-w-3xl">
             Cụ thể hóa cơ chế đặc thù tại Điều 28 Luật Phát triển đô thị, <strong class="tphcm-accent-light">TPHCM</strong> đã quy định bổ sung nguồn trợ lực ổn định hằng tháng cho nhóm đối tượng chưa hưởng trợ cấp thường xuyên từ Trung ương.
           </p>
         </div>
-        <div class="lg:col-span-4 lg:text-right border-t lg:border-t-0 lg:border-l border-paper-200 pt-4 lg:pt-0 lg:pl-8">
-          <div class="font-serif text-4xl sm:text-5xl font-extrabold text-[#0169A8] tabular-nums leading-none">1.000.000</div>
-          <div class="mt-2 text-sm font-medium text-slate-600 tabular-nums">đồng/người · 12 tháng</div>
+        <div class="relative w-[152px] h-[144px] shrink-0">
+          <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
+            <path d="M 80 10 A 64 64 0 1 1 16 74 L 16 38 A 16 16 0 0 0 0 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
+            <path d="M 83 5.5 L 74 10 L 83 14.5 Z" fill="#8B95A5" />
+          </svg>
+          <div class="pillar-orb-core pillar-orb-pink absolute left-[28px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
+            <svg class="h-11 w-11 text-[#DB2777]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -1059,7 +1141,7 @@
             - Đối tượng áp dụng: Người hoạt động kháng chiến giải phóng dân tộc, bảo vệ Tổ quốc, làm nghĩa vụ quốc tế; người có công giúp đỡ cách mạng theo Pháp lệnh Ưu đãi người có công với cách mạng.
           </article>
           <article class="bg-white/[0.13] border border-gold-300/45 rounded-xl p-5 sm:p-6 text-[15px] leading-[1.72] text-white">
-            - Mức hỗ trợ và điều kiện: Hỗ trợ hằng tháng <strong class="text-gold-300 tabular-nums">1.000.000 đồng/người</strong> từ ngân sách nhà nước đối với người có hồ sơ do <strong class="tphcm-accent-dark">TPHCM</strong> quản lý từ đủ 12 tháng trở lên.
+            - Mức hỗ trợ và điều kiện: Hỗ trợ hằng tháng <strong class="font-bold text-gold-300 tabular-nums">1.000.000 đồng/người</strong> từ ngân sách nhà nước đối với người có hồ sơ do <strong class="tphcm-accent-dark">TPHCM</strong> quản lý từ đủ <strong class="font-bold text-gold-300 tabular-nums">12 tháng</strong> trở lên.
           </article>
           <article class="bg-white/[0.08] border border-white/20 rounded-xl p-5 sm:p-6 text-[15px] leading-[1.72] text-white/95">
             - Nguyên tắc không trùng hưởng: Chính sách không áp dụng đối với đối tượng đang hưởng trợ cấp hằng tháng theo quy định của Pháp lệnh Ưu đãi người có công với cách mạng.
@@ -1067,7 +1149,14 @@
         </div>
 
         <p class="pt-5 border-t border-white/20 text-sm italic leading-relaxed text-sky-100/90">
-          &gt;&gt;&gt; Toàn văn Nghị quyết số 119/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-dark not-italic">TPHCM</strong> quy định chính sách hỗ trợ đối với người hoạt động kháng chiến giải phóng dân tộc, bảo vệ Tổ quốc, làm nghĩa vụ quốc tế và người có công giúp đỡ cách mạng trên địa bàn <strong class="tphcm-accent-dark not-italic">TPHCM</strong>, có hiệu lực từ 1-1-2027.
+          <a
+            href="/assets/aistudio/Ngh__quy_t_119_h__tr__ng__i_c__c_ng_v_i_c_ch_m_ng_45b70fc1.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sky-100 hover:text-gold-300 underline decoration-sky-200/60 hover:decoration-gold-300 underline-offset-4 transition-colors"
+          >
+            &gt;&gt;&gt; Toàn văn Nghị quyết số 119/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-dark not-italic">TPHCM</strong> quy định chính sách hỗ trợ đối với người hoạt động kháng chiến giải phóng dân tộc, bảo vệ Tổ quốc, làm nghĩa vụ quốc tế và người có công giúp đỡ cách mạng trên địa bàn <strong class="tphcm-accent-dark not-italic">TPHCM</strong>, có hiệu lực từ 1-1-2027.
+          </a>
         </p>
       </div>
     </section>
@@ -1076,52 +1165,66 @@
     <!-- SECTION 5: MỞ RỘNG BHYT (NHÓM MÁU HIẾM & DÂN TỘC THIỂU SỐ) -->
     <!-- ========================================================= -->
     <section id="chinh-sach-5" class="scroll-mt-20 reveal-block space-y-10">
-      <div class="border-t-2 border-[#0169A8] pt-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="max-w-3xl space-y-4">
-          <h2 class="font-sans text-2xl sm:text-4xl font-extrabold text-[#0169A8] leading-[1.24] tracking-[-0.015em] text-balance">
-            5. Mở rộng BHYT tôn vinh người hiến máu hiếm và chăm lo đồng bào dân tộc khó khăn
-          </h2>
-          <p class="text-[16px] leading-[1.72] text-slate-700">
-            Cùng có hiệu lực từ ngày 1-1-2027, 2 Nghị quyết chuyên biệt về y tế và BHYT cho thấy cách tiếp cận tinh tế, nhân văn của <strong class="tphcm-accent-light">TPHCM</strong> đối với cả nhóm tình nguyện viên đặc biệt lẫn nhóm yếu thế đặc thù.
-          </p>
+      <!-- Editorial Section 5 Header: Orbital Glowing Medallion LEFT -->
+      <div class="pillar-step flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left">
+        <div class="relative w-[152px] h-[144px] shrink-0">
+          <svg width="152" height="144" viewBox="0 0 152 144" fill="none" class="w-full h-full overflow-visible" aria-hidden="true">
+            <path d="M 72 10 A 64 64 0 1 0 136 74 L 136 38 A 16 16 0 0 1 152 22" stroke="#8B95A5" stroke-width="1.5" stroke-linecap="round" fill="none" />
+            <path d="M 69 5.5 L 78 10 L 69 14.5 Z" fill="#8B95A5" />
+          </svg>
+          <div class="pillar-orb-core pillar-orb-red absolute left-[20px] top-[22px] w-[104px] h-[104px] rounded-full flex items-center justify-center">
+            <svg class="h-11 w-11 text-[#DC2626]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+          </div>
         </div>
-        <div class="flex items-center gap-2 shrink-0" role="group" aria-label="Điều hướng mục 5">
-          <button type="button" data-scroll-target="#muc-5a" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-civic-900 hover:bg-civic-900 hover:text-white whitespace-nowrap shrink-0">a) Rh(D) âm</button>
-          <button type="button" data-scroll-target="#muc-5b" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-civic-900 hover:bg-civic-900 hover:text-white whitespace-nowrap shrink-0">b) 100% BHYT</button>
+        <div class="flex-1 min-w-0 w-full relative pt-3 sm:pt-[34px] sm:pl-6">
+          <div class="hidden sm:block absolute left-0 right-0 top-[21.25px] h-[1.5px] bg-[#8B95A5]" aria-hidden="true"></div>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div class="max-w-3xl space-y-3">
+              <h2 class="font-sans text-[1.08rem] sm:text-[1.35rem] lg:text-[1.8rem] font-bold uppercase text-[#DC2626] leading-[1.36] tracking-[0.015em] text-balance">
+                <span class="font-extralight tabular-nums">5.</span> Mở rộng BHYT tôn vinh người hiến máu hiếm và chăm lo đồng bào dân tộc khó khăn
+              </h2>
+              <p class="text-[15.5px] sm:text-[16px] leading-[1.72] text-slate-700">
+                Cùng có hiệu lực từ ngày 1-1-2027, 2 Nghị quyết chuyên biệt về y tế và BHYT cho thấy cách tiếp cận tinh tế, nhân văn của <strong class="tphcm-accent-light">TPHCM</strong> đối với cả nhóm tình nguyện viên đặc biệt lẫn nhóm yếu thế đặc thù.
+              </p>
+            </div>
+            <div class="flex items-center justify-center sm:justify-start gap-2 shrink-0" role="group" aria-label="Điều hướng mục 5">
+              <button type="button" data-scroll-target="#muc-5a" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-civic-900 hover:bg-civic-900 hover:text-white whitespace-nowrap shrink-0">Rh(D) âm</button>
+              <button type="button" data-scroll-target="#muc-5b" class="filter-btn px-4 py-2 text-xs font-semibold rounded-lg border border-paper-200 bg-white text-civic-900 hover:bg-civic-900 hover:text-white whitespace-nowrap shrink-0">100% BHYT</button>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- PART 5a: Rh(D) ÂM -->
       <div id="muc-5a" class="scroll-mt-20 bg-white border border-paper-200 rounded-2xl p-6 sm:p-8 lg:p-9 space-y-7">
         <div class="space-y-3 max-w-3xl">
-          <h3 class="font-sans text-xl sm:text-2xl font-extrabold text-[#0169A8] leading-[1.32] tracking-[-0.01em]">
-            a) Chế độ đặc thù cho người có nhóm máu hiếm Rh(D) âm hiến máu tình nguyện
+          <h3 class="border-l-4 border-[#DC2626] pl-4 font-sans text-[1.02rem] sm:text-[1.18rem] font-light text-black/90 leading-[1.4] tracking-[0em]">
+            Chế độ đặc thù cho người có nhóm máu hiếm Rh(D) âm hiến máu tình nguyện
           </h3>
           <p class="text-[15.5px] leading-[1.72] text-slate-700">
             Nhằm duy trì nguồn máu hiếm dự phòng phục vụ cấp cứu, điều trị y khoa, Nghị quyết quy định đồng thời 3 quyền lợi thiết thực cùng điều kiện xét hưởng:
           </p>
         </div>
 
-        <!-- 3 Direct Benefits Visual Infographic Strip -->
+        <!-- 3 Direct Benefits Cards -->
         <div class="space-y-4">
           <p class="font-semibold text-[15.5px] text-civic-950">- Ba mức hỗ trợ trực tiếp:</p>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <article class="interactive-card bg-crimson-50/70 border border-crimson-600/20 rounded-xl p-5 space-y-3">
-              <div class="font-serif text-3xl font-extrabold text-crimson-700 tabular-nums">100%</div>
-              <p class="text-[14.5px] leading-[1.68] text-slate-800">
-                + Hỗ trợ 100% mức đóng BHYT theo quy định trong thời gian 12 tháng cho mỗi lần hỗ trợ.
+            <article class="interactive-card bg-crimson-50/70 border border-crimson-600/20 rounded-xl p-5">
+              <p class="text-[14.5px] leading-[1.72] text-slate-800">
+                + Hỗ trợ <strong class="font-bold text-[#DC2626] tabular-nums">100%</strong> mức đóng BHYT theo quy định trong thời gian <strong class="font-bold text-[#DC2626] tabular-nums">12 tháng</strong> cho mỗi lần hỗ trợ.
               </p>
             </article>
-            <article class="interactive-card bg-paper-50 border border-paper-200 rounded-xl p-5 space-y-3">
-              <div class="font-serif text-3xl font-extrabold text-civic-950 tabular-nums">300.000</div>
-              <p class="text-[14.5px] leading-[1.68] text-slate-800">
-                + Hỗ trợ chi phí đi lại 300.000 đồng/người/lần hiến máu khi được Trung tâm Hiến máu Nhân đạo <strong class="tphcm-accent-light">TPHCM</strong> vận động, huy động hoặc điều phối và trực tiếp hiến máu tại cơ sở tiếp nhận máu có xác nhận theo quy định.
+            <article class="interactive-card bg-paper-50 border border-paper-200 rounded-xl p-5">
+              <p class="text-[14.5px] leading-[1.72] text-slate-800">
+                + Hỗ trợ chi phí đi lại <strong class="font-bold text-[#DC2626] tabular-nums">300.000 đồng/người/lần</strong> hiến máu khi được Trung tâm Hiến máu Nhân đạo <strong class="tphcm-accent-light">TPHCM</strong> vận động, huy động hoặc điều phối và trực tiếp hiến máu tại cơ sở tiếp nhận máu có xác nhận theo quy định.
               </p>
             </article>
-            <article class="interactive-card bg-paper-50 border border-paper-200 rounded-xl p-5 space-y-3">
-              <div class="font-serif text-3xl font-extrabold text-gold-600 tabular-nums">5.000.000</div>
-              <p class="text-[14.5px] leading-[1.68] text-slate-800">
-                + Hỗ trợ chi phí chăm sóc sức khỏe trong năm theo chứng từ, hóa đơn thực tế nhưng không quá 5.000.000 đồng/người/năm tại cơ sở y tế đủ điều kiện, bao gồm kiểm tra sức khỏe định kỳ, tầm soát nguy cơ, xét nghiệm đánh giá kháng thể và tiêm các loại vắc xin cần thiết theo từng thời điểm.
+            <article class="interactive-card bg-paper-50 border border-paper-200 rounded-xl p-5">
+              <p class="text-[14.5px] leading-[1.72] text-slate-800">
+                + Hỗ trợ chi phí chăm sóc sức khỏe trong năm theo chứng từ, hóa đơn thực tế nhưng không quá <strong class="font-bold text-[#DC2626] tabular-nums">5.000.000 đồng/người/năm</strong> tại cơ sở y tế đủ điều kiện, bao gồm kiểm tra sức khỏe định kỳ, tầm soát nguy cơ, xét nghiệm đánh giá kháng thể và tiêm các loại vắc xin cần thiết theo từng thời điểm.
               </p>
             </article>
           </div>
@@ -1129,36 +1232,36 @@
 
         <!-- Conditions Step Flow -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
-          <div class="bg-civic-50 border border-civic-100 rounded-xl p-5 sm:p-6 space-y-3">
-            <div class="flex items-center gap-3 text-xs font-bold text-civic-900 tabular-nums">
-              <span>≥ 3 lần</span>
-              <span aria-hidden="true">·</span>
-              <span>≥ 2 lần</span>
-            </div>
-            <p class="text-[15px] leading-[1.7] text-slate-800">
-              - Điều kiện hưởng lần đầu: Là người có nhóm máu hiếm Rh(D) âm, thành viên Câu lạc bộ Người có nhóm máu hiếm Rh(D) âm được ghi nhận trong cơ sở dữ liệu quản lý người hiến máu hiếm của cơ quan có thẩm quyền <strong class="tphcm-accent-light">TPHCM</strong>; đã hiến máu tình nguyện từ 3 lần trở lên và có tham gia hiến máu từ 2 lần trở lên trên địa bàn <strong class="tphcm-accent-light">TPHCM</strong> tại năm xét hỗ trợ.
+          <div class="bg-civic-50 border border-civic-100 rounded-xl p-5 sm:p-6">
+            <p class="text-[15px] leading-[1.72] text-slate-800">
+              - Điều kiện hưởng lần đầu: Là người có nhóm máu hiếm Rh(D) âm, thành viên Câu lạc bộ Người có nhóm máu hiếm Rh(D) âm được ghi nhận trong cơ sở dữ liệu quản lý người hiến máu hiếm của cơ quan có thẩm quyền <strong class="tphcm-accent-light">TPHCM</strong>; đã hiến máu tình nguyện <strong class="font-bold text-[#DC2626] tabular-nums">từ 3 lần trở lên</strong> và có tham gia hiến máu <strong class="font-bold text-[#DC2626] tabular-nums">từ 2 lần trở lên</strong> trên địa bàn <strong class="tphcm-accent-light">TPHCM</strong> tại năm xét hỗ trợ.
             </p>
           </div>
-          <div class="bg-civic-50 border border-civic-100 rounded-xl p-5 sm:p-6 space-y-3">
-            <div class="text-xs font-bold text-gold-700 tabular-nums">≥ 2 lần/năm</div>
-            <p class="text-[15px] leading-[1.7] text-slate-800">
-              - Điều kiện duy trì các lần tiếp theo: Tiếp tục duy trì tham gia hiến máu tình nguyện từ 2 lần/năm trở lên trên địa bàn <strong class="tphcm-accent-light">TPHCM</strong>.
+          <div class="bg-civic-50 border border-civic-100 rounded-xl p-5 sm:p-6">
+            <p class="text-[15px] leading-[1.72] text-slate-800">
+              - Điều kiện duy trì các lần tiếp theo: Tiếp tục duy trì tham gia hiến máu tình nguyện <strong class="font-bold text-[#DC2626] tabular-nums">từ 2 lần/năm trở lên</strong> trên địa bàn <strong class="tphcm-accent-light">TPHCM</strong>.
             </p>
           </div>
         </div>
 
         <p class="pt-4 border-t border-paper-200 text-sm italic leading-relaxed text-slate-600">
-          &gt;&gt;&gt; Toàn văn Nghị quyết số 123/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định mức hỗ trợ đóng bảo hiểm y tế và chế độ hỗ trợ người có nhóm máu hiếm tham gia hiến máu tình nguyện trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ 1-1-2027.
+          <a
+            href="/assets/aistudio/Ngh__quy_t_123_nh_m_m_u_hi_m_53491274.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#0169A8] hover:text-[#004B82] underline decoration-[#0169A8]/45 hover:decoration-[#004B82] underline-offset-4 transition-colors"
+          >
+            &gt;&gt;&gt; Toàn văn Nghị quyết số 123/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định mức hỗ trợ đóng bảo hiểm y tế và chế độ hỗ trợ người có nhóm máu hiếm tham gia hiến máu tình nguyện trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ 1-1-2027.
+          </a>
         </p>
       </div>
 
       <!-- PART 5b: ĐỒNG BÀO DÂN TỘC THIỂU SỐ -->
       <div id="muc-5b" class="scroll-mt-20 bg-white border border-paper-200 rounded-2xl p-6 sm:p-8 lg:p-9 space-y-7">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <h3 class="font-sans text-xl sm:text-2xl font-extrabold text-[#0169A8] leading-[1.32] tracking-[-0.01em] max-w-3xl">
-            b) Hỗ trợ 100% BHYT cho đồng bào thuộc dân tộc còn gặp nhiều khó khăn, có khó khăn đặc thù
+        <div>
+          <h3 class="border-l-4 border-[#DC2626] pl-4 font-sans text-[1.02rem] sm:text-[1.18rem] font-light text-black/90 leading-[1.4] tracking-[0em] max-w-3xl">
+            Hỗ trợ <strong class="font-bold text-[#DC2626] tabular-nums">100% BHYT</strong> cho đồng bào thuộc dân tộc còn gặp nhiều khó khăn, có khó khăn đặc thù
           </h3>
-          <div class="font-serif text-3xl sm:text-4xl font-extrabold text-civic-900 tabular-nums shrink-0">100% BHYT</div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -1174,7 +1277,14 @@
         </div>
 
         <p class="pt-4 border-t border-paper-200 text-sm italic leading-relaxed text-slate-600">
-          &gt;&gt;&gt; Toàn văn Nghị quyết số 158/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định mức hỗ trợ đóng bảo hiểm y tế cho người thuộc các dân tộc còn gặp nhiều khó khăn, có khó khăn đặc thù trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ 1-1-2027.
+          <a
+            href="/assets/aistudio/Ngh__quy_t_158_h__tr__BH_c_c_d_n_t_c_kh__kh_n_2aff189f.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#0169A8] hover:text-[#004B82] underline decoration-[#0169A8]/45 hover:decoration-[#004B82] underline-offset-4 transition-colors"
+          >
+            &gt;&gt;&gt; Toàn văn Nghị quyết số 158/2026/NQ-HĐND ngày 9-12-2026 của HĐND <strong class="tphcm-accent-light not-italic">TPHCM</strong> quy định mức hỗ trợ đóng bảo hiểm y tế cho người thuộc các dân tộc còn gặp nhiều khó khăn, có khó khăn đặc thù trên địa bàn <strong class="tphcm-accent-light not-italic">TPHCM</strong>, có hiệu lực từ 1-1-2027.
+          </a>
         </p>
       </div>
     </section>
@@ -1183,72 +1293,13 @@
     <!-- CLOSING SYNTHESIS: INTERACTIVE "VÒNG TRÒN AN SINH KHÉP KÍN" -->
     <!-- ========================================================= -->
     <section id="vong-tron-an-sinh" class="scroll-mt-20 reveal-block border-t-2 border-civic-900 pt-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <!-- Interactive SVG Ring Diagram -->
-        <div class="lg:col-span-5 flex flex-col items-center">
-          <svg viewBox="0 0 420 420" class="w-full max-w-[380px] h-auto select-none" role="img" aria-label="Vòng tròn an sinh khép kín TPHCM 1-1-2027">
-            <!-- Outer subtle ring -->
-            <circle cx="210" cy="210" r="152" fill="none" stroke="#E5E1D8" stroke-width="1.5" />
-            <circle cx="210" cy="210" r="132" fill="none" stroke="#D97706" stroke-width="1.25" class="ring-orbit-dash" opacity="0.65" />
-
-            <!-- Spokes from center to 5 nodes -->
-            <line x1="210" y1="210" x2="210" y2="58" stroke="#CBD5E1" stroke-width="1.2" />
-            <line x1="210" y1="210" x2="354" y2="163" stroke="#CBD5E1" stroke-width="1.2" />
-            <line x1="210" y1="210" x2="299" y2="333" stroke="#CBD5E1" stroke-width="1.2" />
-            <line x1="210" y1="210" x2="121" y2="333" stroke="#CBD5E1" stroke-width="1.2" />
-            <line x1="210" y1="210" x2="66" y2="163" stroke="#CBD5E1" stroke-width="1.2" />
-
-            <!-- Center Emblem -->
-            <circle cx="210" cy="210" r="64" fill="#071122" stroke="#38BDF8" stroke-width="2.5" />
-            <text x="210" y="202" text-anchor="middle" fill="#38BDF8" font-family="Playfair Display, Georgia, serif" font-size="22" font-weight="800" letter-spacing="1">TPHCM</text>
-            <text id="ring-center-sub" x="210" y="226" text-anchor="middle" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">1-1-2027</text>
-
-            <!-- Node 1 (Top) -->
-            <g class="ring-node" data-ring-target="#chinh-sach-1" data-ring-label="100% xe buýt" tabindex="0" role="button" aria-label="1. Miễn 100% giá vé xe buýt nội tỉnh suốt năm 2027">
-              <circle cx="210" cy="58" r="34" fill="#FFFFFF" stroke="#0D2142" stroke-width="2" />
-              <text x="210" y="54" text-anchor="middle" fill="#0D2142" font-family="Playfair Display, serif" font-size="16" font-weight="700">1</text>
-              <text x="210" y="72" text-anchor="middle" fill="#B45309" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">100%</text>
-            </g>
-
-            <!-- Node 2 (Top Right) -->
-            <g class="ring-node" data-ring-target="#chinh-sach-2" data-ring-label="650.000 đ/tháng" tabindex="0" role="button" aria-label="2. Áp dụng mức chuẩn trợ giúp xã hội">
-              <circle cx="354" cy="163" r="34" fill="#FFFFFF" stroke="#0D2142" stroke-width="2" />
-              <text x="354" y="159" text-anchor="middle" fill="#0D2142" font-family="Playfair Display, serif" font-size="16" font-weight="700">2</text>
-              <text x="354" y="177" text-anchor="middle" fill="#1D467D" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">650.000</text>
-            </g>
-
-            <!-- Node 3 (Bottom Right) -->
-            <g class="ring-node" data-ring-target="#chinh-sach-3" data-ring-label="5 triệu đồng" tabindex="0" role="button" aria-label="3. Khuyến sinh 5 triệu đồng">
-              <circle cx="299" cy="333" r="34" fill="#FFFFFF" stroke="#0D2142" stroke-width="2" />
-              <text x="299" y="329" text-anchor="middle" fill="#0D2142" font-family="Playfair Display, serif" font-size="16" font-weight="700">3</text>
-              <text x="299" y="347" text-anchor="middle" fill="#B45309" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">5 triệu</text>
-            </g>
-
-            <!-- Node 4 (Bottom Left) -->
-            <g class="ring-node" data-ring-target="#chinh-sach-4" data-ring-label="1 triệu/tháng" tabindex="0" role="button" aria-label="4. Tri ân người có công">
-              <circle cx="121" cy="333" r="34" fill="#FFFFFF" stroke="#0D2142" stroke-width="2" />
-              <text x="121" y="329" text-anchor="middle" fill="#0D2142" font-family="Playfair Display, serif" font-size="16" font-weight="700">4</text>
-              <text x="121" y="347" text-anchor="middle" fill="#991B1B" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">1 triệu</text>
-            </g>
-
-            <!-- Node 5 (Top Left) -->
-            <g class="ring-node" data-ring-target="#chinh-sach-5" data-ring-label="100% BHYT" tabindex="0" role="button" aria-label="5. Mở rộng BHYT">
-              <circle cx="66" cy="163" r="34" fill="#FFFFFF" stroke="#0D2142" stroke-width="2" />
-              <text x="66" y="159" text-anchor="middle" fill="#0D2142" font-family="Playfair Display, serif" font-size="16" font-weight="700">5</text>
-              <text x="66" y="177" text-anchor="middle" fill="#991B1B" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">BHYT</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- Exact Verbatim Closing Paragraphs -->
-        <div class="lg:col-span-7 space-y-6 text-[16.5px] leading-[1.82] text-slate-800">
-          <p class="font-serif text-xl sm:text-2xl leading-[1.58] text-civic-950">
-            Cùng kích hoạt vào ngày đầu tiên của năm mới 2027 và được bảo đảm nguồn lực từ ngân sách nhà nước, các chính sách dân sinh của <strong class="tphcm-accent-light">TPHCM</strong> tạo nên một vòng tròn an sinh khép kín - đồng hành với người dân từ chuyến xe buýt hằng ngày, ngưỡng cửa hôn nhân và sinh con, đến tuổi già, người yếu thế, lực lượng kháng chiến, đồng bào dân tộc thiểu số và những tấm lòng sẻ chia giọt máu hiếm.
-          </p>
-          <p class="text-[16px] leading-[1.78] text-slate-700">
-            Trong năm 2027, việc <strong class="tphcm-accent-light">TPHCM</strong> tổ chức triển khai đồng bộ, công bố danh mục tuyến buýt miễn phí, minh bạch quy trình đối soát và chi trả dưới sự giám sát chặt chẽ sẽ là chìa khóa để mỗi đồng ngân sách đến đúng người, kịp thời và trọn vẹn ý nghĩa vì chất lượng sống của người dân Thành phố.
-          </p>
-        </div>
+      <div class="max-w-4xl mx-auto space-y-5">
+        <p class="text-[16px] leading-[1.78] text-slate-700">
+          Cùng kích hoạt vào ngày đầu tiên của năm mới 2027 và được bảo đảm nguồn lực từ ngân sách nhà nước, các chính sách dân sinh của <strong class="tphcm-accent-light">TPHCM</strong> tạo nên một vòng tròn an sinh khép kín - đồng hành với người dân từ chuyến xe buýt hằng ngày, ngưỡng cửa hôn nhân và sinh con, đến tuổi già, người yếu thế, lực lượng kháng chiến, đồng bào dân tộc thiểu số và những tấm lòng sẻ chia giọt máu hiếm.
+        </p>
+        <p class="text-[16px] leading-[1.78] text-slate-700">
+          Trong năm 2027, việc <strong class="tphcm-accent-light">TPHCM</strong> tổ chức triển khai đồng bộ, công bố danh mục tuyến buýt miễn phí, minh bạch quy trình đối soát và chi trả dưới sự giám sát chặt chẽ sẽ là chìa khóa để mỗi đồng ngân sách đến đúng người, kịp thời và trọn vẹn ý nghĩa vì chất lượng sống của người dân Thành phố.
+        </p>
       </div>
     </section>
   </main>
@@ -1736,6 +1787,27 @@
         } else {
           window.requestAnimationFrame(renderSparkles);
         }
+      }
+
+      // =========================================================
+      // 9. SECTION 2 FULL-VIEWPORT 3-UP SEAMLESS PHOTO MARQUEE
+      // =========================================================
+      var sec2MarqueeTrack = document.getElementById('sec2-marquee-track');
+      var sec2MarqueePrimary = document.getElementById('sec2-marquee-primary');
+
+      if (sec2MarqueeTrack && sec2MarqueePrimary && !prefersReducedMotion) {
+        var marqueeClone = sec2MarqueePrimary.cloneNode(true);
+        marqueeClone.removeAttribute('id');
+        marqueeClone.setAttribute('aria-hidden', 'true');
+        sec2MarqueeTrack.appendChild(marqueeClone);
+
+        sec2MarqueeTrack.addEventListener('touchstart', function () {
+          sec2MarqueeTrack.classList.add('is-paused');
+        }, { passive: true });
+
+        sec2MarqueeTrack.addEventListener('touchend', function () {
+          sec2MarqueeTrack.classList.remove('is-paused');
+        }, { passive: true });
       }
     });
   </script>
